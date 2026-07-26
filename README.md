@@ -190,19 +190,32 @@ python tools/export_kmodel.py
 1. 将 `output/model.kmodel` 部署到 K230：`/data/model/model.kmodel`
 2. 在 CanMV IDE 中打开 `tools/inference_k230.py` 并运行
 
-**输出格式：**
+**LCD 显示效果：**
+
+- 左侧：摄像头实时画面，检测到的数字用彩色框标记
+  - 第 1 个数字（最左）— **红色**框
+  - 第 2 个数字 — **绿色**框
+  - 第 3 个数字 — **橙色**框
+  - 第 4 个数字（最右）— **黄色**框
+  - 每个框上方显示数字类别和置信度
+- 摄像头画面下方：识别结果字符串和实时 FPS
+- 右侧：滚动日志面板
+
+**控制台输出格式：**
 
 ```
-3 1 7 2      ← 识别到 4 个数字，按画面从左到右排列
-2 7 5        ← 识别到 3 个数字
-             ← 未识别到数字（空行）
+1 3 7           ← 识别到 3 个数字（按画面从左到右排列）
+                  ← 未识别到数字（空行）
 ```
 
-**每 30 帧打印 FPS：**
+**可调参数（脚本顶部）：**
 
-```
-FPS: 32.15
-```
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| `KMODEL_PATH` | `/data/model/model.kmodel` | 模型路径 |
+| `CONF_THRESH` | 0.80 | 检测置信度阈值 |
+| `NMS_IOU_THRESH` | 0.45 | NMS 去重阈值 |
+| `MAX_DIGITS` | 4 | 单帧最多识别数字个数 |
 
 ---
 
@@ -216,7 +229,7 @@ CV for DC Motor Car/
 │   ├── finetune_yolov5n.py   # YOLOv5 Nano 微调训练
 │   ├── export_onnx.py        # PyTorch → ONNX 导出
 │   ├── export_kmodel.py      # ONNX → K230 kmodel 编译
-│   └── inference_k230.py     # K230 端侧推理脚本
+│   └── inference_k230.py     # K230 端侧推理 (LCD 显示 + 彩色数字框)
 ├── dataset/
 │   ├── dataset.yaml          # 训练数据集配置（8类）
 │   ├── train/images/         # 训练图像
@@ -234,11 +247,3 @@ CV for DC Motor Car/
 ```
 
 ---
-
-## 注意事项
-
-- K230 上 kmodel 路径固定为 `/data/model/model.kmodel`，部署时需要确保该路径存在
-- 微调使用 `--rect` 矩形训练，320×192 分辨率 **不做 letterbox 填充**，导出和推理时需保持一致
-- 推理脚本每帧执行 `gc.collect()` 防止 MicroPython 堆碎片导致帧率下降
-- 模型实际输入为 3 通道（灰度数据 R=G=B 复制三份），但微调时 channels=1 指数据来源为灰度图
-- X-AnyLabeling 标注后，.jpg 和 .txt 必须同名且在同一目录
