@@ -1,11 +1,10 @@
-# CV for DC Motor Car — 数字识别
+# CV for DC Motor Car — metal_plate 检测
 
-基于 YOLOv5 Nano 的多目标检测项目，完整流程从 K230 采集图像、标注、增强、训练、导出，最终部署到 K230 端侧推理。
+基于 YOLOv5 Nano 的单目标检测项目，完整流程从 K230 采集图像、标注、增强、训练、导出，最终部署到 K230 端侧推理。
 
 在本案例中：
-- **检测目标**：数字 1~8（共 8 类）
+- **检测目标**：metal_plate（共 1 类）
 - **输入分辨率**：320×192（RGB565 采集 → RGB888 送入模型）
-- **每帧输出**：0~4 个数字，按画面从左到右排序
 - **投票机制**：支持多帧投票采集，统计最高频结果，提升识别稳定性
 
 ---
@@ -26,7 +25,7 @@
 
 ## 步骤一：K230 拍摄数据集
 
-将 `tools/get_data.py` 部署到 K230，通过按键逐帧采集数字图像。
+将 `tools/get_data.py` 部署到 K230，通过按键逐帧采集图像。
 
 **参考配置：**
 
@@ -44,29 +43,20 @@ KEY_GPIO      = 21              # 按键 GPIO
 2. 在 CanMV IDE 工具 -> 保存当前打开的脚本到 CanMV 设备
 3. 在小车上拍摄数据集
 
-> **建议：** 拍摄时注意每类数字（1~8）的样本数量尽量均衡，避免某些数字样本过少影响模型泛化能力。
-
 ---
 
 ## 步骤二：X-AnyLabeling 标注
 
-1. 在 `raw_data/` 下创建 `labels.txt`，写入 1~8 的类别名（每行一个）：
+1. 在 `raw_data/` 下创建 `labels.txt`，写入类别名（每行一个）：
    ```
-   1
-   2
-   3
-   4
-   5
-   6
-   7
-   8
+   metal_plate
    ```
 2. 下载 [X-AnyLabeling](https://github.com/CVHub520/X-AnyLabeling)，启动后选择 **YOLO 格式**，选择 Upload -> Label Classes 加载 `raw_data/labels.txt` 作为预定义类别
 3. 打开 `./raw_data` 目录
-4. 框选每个数字，标注为对应类别 1~8
+4. 框选每个目标，标注为 metal_plate
 5. 保存后，每张图生成同名 `.json`（标注元数据）和 `.txt`（YOLO 标签）文件，**直接保存到 `./raw_data`**
 
-**标注完成后目录（示例：132 张图）：**
+**标注完成后目录：**
 
 ```
 raw_data/
@@ -89,14 +79,14 @@ raw_data/
 `augment_data.py` 从 `raw_data/` 读取已标注的原图，随机增强后按比例划分为训练集和验证集，**直接输出 YOLOv5 格式的 `dataset/` 目录**。
 
 ```bash
-python tools/augment_data.py --total 2000 --ratio 0.8
+python tools/augment_data.py --total 500 --ratio 0.8 --channels 3
 ```
 
 **参数说明：**
 
 | 参数 | 默认值 | 说明 |
 |---|---|---|
-| `--total` | 2000 | 增强后的目标总图片数 |
+| `--total` | 500 | 增强后的目标总图片数 |
 | `--ratio` | 0.8 | 训练集/验证集分割比例 |
 | `--channels` | 3 | 图像通道数 (1=灰度, 3=彩色) |
 | `--raw_dir` | `./raw_data` | 原图目录（含标注文件） |
@@ -151,7 +141,7 @@ python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 3
 | `--weights` | `yolov5-master/yolov5n.pt` | 预训练权重 |
 
 微调使用 `--rect` 矩形训练，**模型直接在 320×192 分辨率上微调，无 letterbox 填充**。
-训练使用自定义超参数文件 `hyp.car_detection.yaml`，针对小目标数字检测优化。
+训练使用自定义超参数文件 `hyp.car_detection.yaml`，针对小目标检测优化。
 
 **输出：** `output/last.pt`、`output/results.png`、`output/finetune_cfg.txt`（含 `imgsz_w`、`imgsz_h`、`channels`）
 
@@ -202,13 +192,8 @@ python tools/export_kmodel.py
 
 ### LCD 显示效果
 
-- **左侧**：摄像头实时画面，检测到的数字用彩色框标记
-  - 第 1 个数字（最左）— **红色**框
-  - 第 2 个数字 — **绿色**框
-  - 第 3 个数字 — **橙色**框
-  - 第 4 个数字（最右）— **黄色**框
-  - 每个框上方显示数字类别和置信度
-- **摄像头画面下方**：识别结果字符串、实时 FPS、投票模式提示
+- **左侧**：摄像头实时画面，检测到的目标用绿色框标记
+- **摄像头画面下方**：检测到的目标数量、实时 FPS、投票模式提示
 - **右侧**：滚动日志面板
 
 ### UART2 串口通信
@@ -218,14 +203,14 @@ python tools/export_kmodel.py
 | 接口 | UART2 (TXD=GPIO11, RXD=GPIO12) |
 | 波特率 | 115200 |
 | 触发命令 | `get_number <秒数>` — 启动投票，持续指定秒数 |
-| 返回结果 | 投票结束后返回最高频结果，如 `1 3 7\n`；无结果返回 `none\n` |
+| 返回结果 | 投票结束后返回最高频结果，如 `metal_plate\n`；无结果返回 `none\n` |
 
 **示例交互（上位机发送）：**
 
 ```
 > get_number 1
 < vote_start 1
-< 1 3 7         ← 1 秒后返回投票结果
+< metal_plate  ← 1 秒后返回投票结果
 ```
 
 ### KEY 按键触发投票
@@ -244,8 +229,8 @@ python tools/export_kmodel.py
 **控制台输出格式：**
 
 ```
-1 3 7           ← 识别到 3 个数字（按画面从左到右排列）
-                  ← 未识别到数字（空行）
+metal_plate metal_plate  ← 检测到 2 个目标（按画面从左到右排列）
+                        ← 未检测到目标（空行）
 ```
 
 ### 可调参数（脚本顶部）
@@ -254,9 +239,8 @@ python tools/export_kmodel.py
 |------|--------|------|
 | `KMODEL_PATH` | `/data/model/model.kmodel` | 模型路径 |
 | `PIX_FORMAT` | `Sensor.RGB565` | 摄像头像素格式 |
-| `CONF_THRESH` | 0.75 | 检测置信度阈值 |
+| `CONF_THRESH` | 0.50 | 检测置信度阈值 |
 | `NMS_IOU_THRESH` | 0.45 | NMS 去重阈值 |
-| `MAX_DIGITS` | 4 | 单帧最多识别数字个数 |
 
 ---
 
@@ -272,7 +256,7 @@ CV for DC Motor Car/
 │   ├── export_kmodel.py      # ONNX → K230 kmodel 编译
 │   └── inference_k230.py     # K230 端侧推理 (LCD 显示 + UART 串口 + 投票机制)
 ├── dataset/
-│   ├── dataset.yaml          # 训练数据集配置（8类）
+│   ├── dataset.yaml          # 训练数据集配置（1 类）
 │   ├── train/images/         # 训练图像
 │   ├── train/labels/         # 训练标签
 │   ├── val/images/           # 验证图像
