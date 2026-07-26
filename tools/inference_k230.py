@@ -6,8 +6,7 @@ import time
 from media.sensor import *
 from media.display import *
 from media.media import *
-from machine import UART
-from machine import FPIOA
+from machine import UART, FPIOA, Pin
 
 import nncase_runtime as nn
 import ulab.numpy as np
@@ -70,6 +69,11 @@ uart = UART(UART.UART2, 115200)
 # 串口接收缓冲区
 _uart_buf = bytearray()
 
+# ========== 初始化 KEY 按键 (GPIO21) ==========
+fpioa.set_function(21, FPIOA.GPIO21)
+KEY = Pin(21, Pin.IN, Pin.PULL_UP)
+_key_prev = 1  # 上次按键状态 (1=松开)
+
 # 投票收集状态
 _voting = False
 _votes = []
@@ -92,32 +96,43 @@ def poll_uart():
     return None
 
 
-def handle_cmd(cmd):
-    """处理串口命令，返回是否需要进入投票模式"""
+def start_vote(sec, source="uart"):
+    """开始投票采集，持续 sec 秒"""
     global _voting, _votes, _vote_end_ms
+    if _voting:
+        return
+    _voting = True
+    _votes = []
+    _vote_end_ms = time.ticks_ms() + int(sec * 1000)
+    if source == "uart":
+        uart.write("vote_start " + str(sec) + "\n")
+    log("[VOTE] start " + str(sec) + "s (" + source + ")")
+
+
+def handle_cmd(cmd):
+    """处理串口命令"""
     if cmd.startswith("get_number "):
         try:
             sec = float(cmd[11:])
-            _voting = True
-            _votes = []
-            _vote_end_ms = time.ticks_ms() + int(sec * 1000)
-            uart.write("vote_start " + str(sec) + "\n")
-            log("[UART] vote start " + str(sec) + "s")
+            start_vote(sec, "uart")
         except:
             uart.write("error\n")
 
 
-def get_vote_result():
-    """投票统计：返回出现次数最多的检测结果"""
+def finish_vote():
+    """投票结束：统计并发送结果"""
     global _voting, _votes
     _voting = False
     if not _votes:
-        return "none"
+        uart.write("none\n")
+        log("[VOTE] result: none")
+        return
     counts = {}
     for v in _votes:
         counts[v] = counts.get(v, 0) + 1
     winner = max(counts, key=counts.get)
-    return winner
+    uart.write(winner + "\n")
+    log("[VOTE] result: " + winner)
 
 
 # ========== 1. 初始化摄像头 ==========
@@ -242,6 +257,12 @@ try:
         if cmd is not None:
             handle_cmd(cmd)
 
+        # --- 检测 KEY 按键: 按下触发 1s 投票 ---
+        key_val = KEY.value()
+        if key_val == 0 and _key_prev == 1:
+            start_vote(1.0, "key")
+        _key_prev = key_val
+
         img = sensor.snapshot()
 
         # --- 灰度图复制到 3 通道送入模型 ---
@@ -265,9 +286,7 @@ try:
         # --- 投票收集 ---
         if _voting:
             if time.ticks_ms() >= _vote_end_ms:
-                result = get_vote_result()
-                uart.write(result + "\n")
-                log("[UART] vote result: " + result)
+                finish_vote()
             else:
                 if dets:
                     _votes.append(" ".join(CLASS_NAMES[d[0]] for d in dets))
