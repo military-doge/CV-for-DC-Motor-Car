@@ -1,0 +1,388 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          124,
+          52
+        ],
+        [
+          138,
+          52
+        ],
+        [
+          138,
+          66
+        ],
+        [
+          124,
+          66
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          140,
+          49
+        ],
+        [
+          152,
+          49
+        ],
+        [
+          152,
+          61
+        ],
+        [
+          140,
+          61
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          167.6737967914439,
+          52.55080213903745
+        ],
+        [
+          178.79679144385034,
+          52.55080213903745
+        ],
+        [
+          178.79679144385034,
+          59.18181818181818
+        ],
+        [
+          167.6737967914439,
+          59.18181818181818
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          128,
+          73
+        ],
+        [
+          140,
+          73
+        ],
+        [
+          140,
+          85
+        ],
+        [
+          128,
+          85
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          112,
+          83
+        ],
+        [
+          124,
+          83
+        ],
+        [
+          124,
+          96
+        ],
+        [
+          112,
+          96
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          86,
+          106
+        ],
+        [
+          102,
+          106
+        ],
+        [
+          102,
+          122
+        ],
+        [
+          86,
+          122
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          112,
+          114
+        ],
+        [
+          131,
+          114
+        ],
+        [
+          131,
+          132
+        ],
+        [
+          112,
+          132
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          149,
+          82
+        ],
+        [
+          160,
+          82
+        ],
+        [
+          160,
+          94
+        ],
+        [
+          149,
+          94
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          140,
+          93
+        ],
+        [
+          153,
+          93
+        ],
+        [
+          153,
+          106
+        ],
+        [
+          140,
+          106
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          154,
+          127
+        ],
+        [
+          173,
+          127
+        ],
+        [
+          173,
+          146
+        ],
+        [
+          154,
+          146
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          186,
+          98
+        ],
+        [
+          204,
+          98
+        ],
+        [
+          204,
+          116
+        ],
+        [
+          186,
+          116
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          192,
+          77
+        ],
+        [
+          206,
+          77
+        ],
+        [
+          206,
+          91
+        ],
+        [
+          192,
+          91
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          214,
+          71
+        ],
+        [
+          232,
+          71
+        ],
+        [
+          232,
+          88
+        ],
+        [
+          214,
+          88
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000032.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}

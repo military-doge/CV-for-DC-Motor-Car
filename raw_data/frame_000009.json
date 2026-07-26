@@ -1,0 +1,127 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          130,
+          54
+        ],
+        [
+          146,
+          54
+        ],
+        [
+          146,
+          70
+        ],
+        [
+          130,
+          70
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          153,
+          60
+        ],
+        [
+          172,
+          60
+        ],
+        [
+          172,
+          80
+        ],
+        [
+          153,
+          80
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          179,
+          71
+        ],
+        [
+          194,
+          71
+        ],
+        [
+          194,
+          86
+        ],
+        [
+          179,
+          86
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "aaa",
+      "score": null,
+      "points": [
+        [
+          154,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          172,
+          97
+        ],
+        [
+          154,
+          97
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000009.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}
