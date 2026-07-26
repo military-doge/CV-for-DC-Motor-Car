@@ -1,4 +1,4 @@
-# YOLOv5n 逐帧推理 → LCD 显示，最多识别 4 个数字（不同颜色框）
+# YOLOv5n 逐帧推理 → LCD 显示 + UART 串口通信
 # 适用于 CanMV K230 + 3.5寸 MIPI LCD (ST7701)
 
 import time
@@ -6,6 +6,8 @@ import time
 from media.sensor import *
 from media.display import *
 from media.media import *
+from machine import UART
+from machine import FPIOA
 
 import nncase_runtime as nn
 import ulab.numpy as np
@@ -57,6 +59,65 @@ def log(msg):
     if len(_LOG) > _MAX_LOG:
         _LOG.pop(0)
     print(msg)
+
+
+# ========== 0. 初始化 UART2 串口 ==========
+fpioa = FPIOA()
+fpioa.set_function(11, FPIOA.UART2_TXD)
+fpioa.set_function(12, FPIOA.UART2_RXD)
+uart = UART(UART.UART2, 115200)
+
+# 串口接收缓冲区
+_uart_buf = bytearray()
+
+# 投票收集状态
+_voting = False
+_votes = []
+_vote_end_ms = 0
+
+
+def poll_uart():
+    """非阻塞读取 UART，返回完整命令行（如有）"""
+    global _uart_buf
+    data = uart.read(64)
+    if data is None:
+        return None
+    _uart_buf.extend(data)
+    # 查找换行符
+    while b"\n" in _uart_buf:
+        idx = _uart_buf.index(b"\n")
+        line = _uart_buf[:idx]
+        _uart_buf = _uart_buf[idx + 1:]
+        return line.decode().strip()
+    return None
+
+
+def handle_cmd(cmd):
+    """处理串口命令，返回是否需要进入投票模式"""
+    global _voting, _votes, _vote_end_ms
+    if cmd.startswith("get_number "):
+        try:
+            sec = float(cmd[11:])
+            _voting = True
+            _votes = []
+            _vote_end_ms = time.ticks_ms() + int(sec * 1000)
+            uart.write("vote_start " + str(sec) + "\n")
+            log("[UART] vote start " + str(sec) + "s")
+        except:
+            uart.write("error\n")
+
+
+def get_vote_result():
+    """投票统计：返回出现次数最多的检测结果"""
+    global _voting, _votes
+    _voting = False
+    if not _votes:
+        return "none"
+    counts = {}
+    for v in _votes:
+        counts[v] = counts.get(v, 0) + 1
+    winner = max(counts, key=counts.get)
+    return winner
 
 
 # ========== 1. 初始化摄像头 ==========
@@ -146,7 +207,7 @@ def parse_digits(out_np, conf_th, nms_th):
         remaining = []
         _, cx, cy, w, h = best[:5]
         for d in raw:
-            _, bx, by, bw, bh = d[1:6]
+            bx, by, bw, bh = d[1:5]
             if _iou(cx, cy, w, h, bx, by, bw, bh) < nms_th:
                 remaining.append(d)
         raw = remaining
@@ -176,6 +237,11 @@ try:
         fps_frame_cnt += 1
         frame_count += 1
 
+        # --- 轮询串口命令 ---
+        cmd = poll_uart()
+        if cmd is not None:
+            handle_cmd(cmd)
+
         img = sensor.snapshot()
 
         # --- 灰度图复制到 3 通道送入模型 ---
@@ -195,6 +261,18 @@ try:
         # --- 后处理 ---
         dets = parse_digits(out_all, CONF_THRESH, NMS_IOU_THRESH)
         count = len(dets)
+
+        # --- 投票收集 ---
+        if _voting:
+            if time.ticks_ms() >= _vote_end_ms:
+                result = get_vote_result()
+                uart.write(result + "\n")
+                log("[UART] vote result: " + result)
+            else:
+                if dets:
+                    _votes.append(" ".join(CLASS_NAMES[d[0]] for d in dets))
+                else:
+                    _votes.append("none")
 
         # 画检测框（每个数字不同颜色）
         for idx, d in enumerate(dets):
@@ -223,6 +301,12 @@ try:
             last_fps = int(clock.fps())
         display_buf.draw_string_advanced(10, info_y + 32, 28,
             str(last_fps) + " fps", color=(255, 255, 0))
+
+        # 投票模式提示
+        if _voting:
+            remain = (_vote_end_ms - time.ticks_ms()) // 1000
+            display_buf.draw_string_advanced(10, info_y + 64, 28,
+                "VOTING " + str(remain) + "s", color=(255, 100, 100))
 
         # --- 右侧日志面板 ---
         tx = CAM_W + 15
