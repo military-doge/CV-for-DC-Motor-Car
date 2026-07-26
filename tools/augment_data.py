@@ -23,23 +23,26 @@ def parse_args():
     parser = argparse.ArgumentParser(description="数据增强与数据集整理")
     parser.add_argument("--total", type=int, default=2000, help="增强后的目标总图片数")
     parser.add_argument("--ratio", type=float, default=0.8, help="训练集比例 (默认 0.8)")
+    parser.add_argument("--channels", type=int, default=1, choices=[1, 3],
+                        help="图像通道数 (1=灰度, 3=彩色)")
     parser.add_argument("--raw_dir", type=str, default=r"./raw_data")
     parser.add_argument("--output_dir", type=str, default=r"./dataset")
     return parser.parse_args()
 
 
-def load_data(raw_dir):
+def load_data(raw_dir, channels):
     """加载原始图片及其对应的 .txt 标注文件（跳过 .json）"""
     paths = []
     for ext in ["*.jpg", "*.JPG", "*.png", "*.PNG", "*.bmp", "*.BMP"]:
         paths.extend(glob(os.path.join(raw_dir, ext)))
     paths = sorted(set(paths))
 
+    read_flag = cv2.IMREAD_GRAYSCALE if channels == 1 else cv2.IMREAD_COLOR
     data = []
     for p in paths:
         txt_path = os.path.splitext(p)[0] + ".txt"
         if os.path.exists(txt_path):
-            img = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
+            img = cv2.imread(p, read_flag)
             if img is not None:
                 with open(txt_path, "r") as f:
                     label = f.read()
@@ -54,7 +57,7 @@ def apply_geometric(img, label):
     组合几何变换: 旋转(80%) + 缩放±20%(50%) + 剪切±5°(30%)。
     每项独立概率，构建统一仿射矩阵一次变换，标签同步变换。
     """
-    h, w = img.shape
+    h, w = img.shape[:2]
 
     angle = random.uniform(0, 360) if random.random() < 0.8 else 0.0
     scale = random.uniform(0.8, 1.2) if random.random() < 0.5 else 1.0
@@ -167,8 +170,8 @@ def main():
     np.random.seed(42)
 
     # 1. 加载原始数据
-    print(f"[1/4] 加载原始数据: {args.raw_dir}")
-    raw_data = load_data(args.raw_dir)
+    print(f"[1/4] 加载原始数据: {args.raw_dir}  ({'灰度' if args.channels == 1 else '彩色'})")
+    raw_data = load_data(args.raw_dir, args.channels)
     n_raw = len(raw_data)
     print(f"  已标注图片: {n_raw} 张")
 

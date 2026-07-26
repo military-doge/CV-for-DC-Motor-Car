@@ -1,4 +1,4 @@
-# CV for DC Motor Car Multi Targe
+# CV for DC Motor Car — 数字识别
 
 基于 YOLOv5 Nano 的多目标检测项目，完整流程从 K230 采集图像、标注、增强、训练、导出，最终部署到 K230 端侧推理。
 

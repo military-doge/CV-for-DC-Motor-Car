@@ -72,7 +72,7 @@ def train(args, yaml_path):
     print(f"\n开始训练:")
     print(f"  训练尺寸: {args.imgsz_w}×{args.imgsz_h} (W×H, 矩形训练 --rect)")
     print(f"  无 letterbox 填充, 模型输入为 N×3×{args.imgsz_h}×{args.imgsz_w}")
-    print(f"  channels={args.channels} (源 {'灰度' if args.channels == 1 else 'RGB'}, 复制到 3 通道送模型)")
+    print(f"  channels={args.channels} (源 {'灰度' if args.channels == 1 else 'RGB'})")
     print(f"  epochs={args.epochs}, batch={args.batch}, device={device}\n")
 
     pbar = tqdm(total=args.epochs, desc="Training", unit="epoch",

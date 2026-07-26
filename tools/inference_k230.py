@@ -30,7 +30,7 @@ CAM_Y = 0
 KMODEL_PATH = "/data/model/model.kmodel"
 
 # 后处理参数
-CONF_THRESH = 0.80
+CONF_THRESH = 0.75
 NMS_IOU_THRESH = 0.45
 
 # 最多识别数字个数
@@ -79,9 +79,8 @@ sensor.run()
 log("[AI] loading model...")
 kpu = nn.kpu()
 kpu.load_kmodel(KMODEL_PATH)
-CH_SIZE = CAM_W * CAM_H
-INPUT_BUF = bytearray(CAM_W * CAM_H * 3)
-
+hw = CAM_H * CAM_W
+INPUT_BUF = bytearray(hw * 3)
 # 干跑（warm-up）
 dummy_np = np.zeros((1, 3, CAM_H, CAM_W), dtype=np.uint8)
 t = nn.from_numpy(dummy_np)
@@ -179,13 +178,13 @@ try:
 
         img = sensor.snapshot()
 
-        # --- 灰度图直接复制到 3 通道送入模型 ---
+        # --- 灰度图复制到 3 通道送入模型 ---
         gray = img.to_grayscale()
         gray_np = gray.to_numpy_ref()
         gray_data = gray_np.tobytes()
-        INPUT_BUF[:CH_SIZE] = gray_data
-        INPUT_BUF[CH_SIZE:CH_SIZE * 2] = gray_data
-        INPUT_BUF[CH_SIZE * 2:CH_SIZE * 3] = gray_data
+        INPUT_BUF[:hw] = gray_data
+        INPUT_BUF[hw:hw * 2] = gray_data
+        INPUT_BUF[hw * 2:hw * 3] = gray_data
         arr = np.frombuffer(INPUT_BUF, dtype=np.uint8).reshape((1, 3, CAM_H, CAM_W))
 
         # --- KPU 推理 ---
