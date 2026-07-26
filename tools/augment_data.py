@@ -2,11 +2,15 @@
 数据增强与数据集整理脚本
 用法: python augment_data.py --total 400 --ratio 0.8
 
-从 raw_data/ 读取已标注的原图，随机增强后按比例划分为训练集和验证集，
-直接输出 YOLOv5 格式的 dataset/ 目录。
+从 raw_data/ 读取已标注的原图，随机组合多种增强:
+  几何 (旋转80% + 缩放±20%50% + 剪切±5°30%) → 亮度对比度50% → 高斯噪声30%
+按比例划分为训练集和验证集，直接输出 YOLOv5 格式的 dataset/ 目录。
+
+几何变换使用统一仿射矩阵，标签坐标同步变换；像素级变换标签不变。
 """
 
 import os
+import math
 import cv2
 import numpy as np
 import random
@@ -17,7 +21,7 @@ from glob import glob
 
 def parse_args():
     parser = argparse.ArgumentParser(description="数据增强与数据集整理")
-    parser.add_argument("--total", type=int, default=1000, help="增强后的目标总图片数")
+    parser.add_argument("--total", type=int, default=2000, help="增强后的目标总图片数")
     parser.add_argument("--ratio", type=float, default=0.8, help="训练集比例 (默认 0.8)")
     parser.add_argument("--raw_dir", type=str, default=r"./raw_data")
     parser.add_argument("--output_dir", type=str, default=r"./dataset")
@@ -45,73 +49,90 @@ def load_data(raw_dir):
     return data
 
 
-def augment_image(img):
-    """对单张图片随机应用一种增强，返回 (增强后图片, 增强类型)"""
+def apply_geometric(img, label):
+    """
+    组合几何变换: 旋转(80%) + 缩放±20%(50%) + 剪切±5°(30%)。
+    每项独立概率，构建统一仿射矩阵一次变换，标签同步变换。
+    """
     h, w = img.shape
-    aug_type = random.randint(0, 8)
 
-    if aug_type == 0:            # 水平翻转
-        return cv2.flip(img, 1), "hflip"
+    angle = random.uniform(0, 360) if random.random() < 0.8 else 0.0
+    scale = random.uniform(0.8, 1.2) if random.random() < 0.5 else 1.0
+    shear = random.uniform(-5, 5) if random.random() < 0.3 else 0.0
 
-    elif aug_type == 1:          # 垂直翻转
-        return cv2.flip(img, 0), "vflip"
+    if angle == 0.0 and scale == 1.0 and shear == 0.0:
+        return img, label
 
-    elif aug_type == 2:          # 旋转 (0~360°)
-        angle = random.uniform(0, 360)
-        M = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
-        return cv2.warpAffine(img, M, (w, h), borderMode=cv2.BORDER_CONSTANT), "rotate"
+    # 构建组合 3x3 仿射矩阵: T_center @ RotScale @ Shear @ C_origin
+    C = np.eye(3, dtype=np.float64)
+    C[:2, 2] = -w / 2, -h / 2
 
-    elif aug_type == 3:          # 亮度调整
-        alpha = random.uniform(0.6, 1.4)
-        beta = random.randint(-30, 30)
-        return cv2.convertScaleAbs(img, alpha=alpha, beta=beta), "none"
+    S_mat = np.eye(3, dtype=np.float64)
+    sr = math.radians(shear)
+    S_mat[0, 1] = math.tan(sr)
+    S_mat[1, 0] = math.tan(sr)
 
-    elif aug_type == 4:          # 高斯模糊
-        k = random.choice([3, 5])
-        return cv2.GaussianBlur(img, (k, k), 0), "none"
+    R = np.eye(3, dtype=np.float64)
+    R[:2] = cv2.getRotationMatrix2D(center=(0, 0), angle=angle, scale=scale)
 
-    elif aug_type == 5:          # 锐化
-        kernel = np.array([[0, -1, 0],
-                           [-1, 5, -1],
-                           [0, -1, 0]], np.float32)
-        return cv2.filter2D(img, -1, kernel), "none"
+    T = np.eye(3, dtype=np.float64)
+    T[:2, 2] = w / 2, h / 2
 
-    elif aug_type == 6:          # 平移
-        tx = random.randint(-w // 8, w // 8)
-        ty = random.randint(-h // 8, h // 8)
-        M = np.float32([[1, 0, tx], [0, 1, ty]])
-        return cv2.warpAffine(img, M, (w, h), borderMode=cv2.BORDER_CONSTANT), "none"
+    M = T @ R @ S_mat @ C  # 3x3
 
-    elif aug_type == 7:          # 高斯噪声
-        noise = np.random.randn(h, w) * random.randint(5, 25)
-        noisy = img.astype(np.float32) + noise
-        return np.clip(noisy, 0, 255).astype(np.uint8), "none"
+    # 变换图像
+    warped = cv2.warpAffine(img, M[:2], (w, h), borderMode=cv2.BORDER_CONSTANT)
 
-    else:                         # 对比度拉伸
-        low = np.percentile(img, random.randint(1, 5))
-        high = np.percentile(img, random.randint(95, 99))
-        stretched = np.clip((img.astype(np.float32) - low) * 255 / (high - low + 1e-6), 0, 255)
-        return stretched.astype(np.uint8), "none"
-
-
-def transform_label(label, aug_type):
-    """根据增强类型调整 YOLO 标签坐标"""
-    if aug_type == "none":
-        return label
-    lines = []
+    # 变换标签
+    new_lines = []
     for line in label.strip().split("\n"):
         if not line.strip():
             continue
         parts = line.split()
         cls = parts[0]
-        cx, cy, w, h = float(parts[1]), float(parts[2]), float(parts[3]), float(parts[4])
-        if aug_type == "hflip":
-            cx = 1.0 - cx
-        elif aug_type == "vflip":
-            cy = 1.0 - cy
-        # rotate: 坐标不变（近似）
-        lines.append(f"{cls} {cx:.6f} {cy:.6f} {w:.6f} {h:.6f}")
-    return "\n".join(lines) + "\n"
+        cx, cy, bw, bh = [float(x) for x in parts[1:5]]
+
+        x1 = (cx - bw / 2) * w
+        y1 = (cy - bh / 2) * h
+        x2 = (cx + bw / 2) * w
+        y2 = (cy + bh / 2) * h
+        corners = np.array([[x1, y1, 1], [x2, y1, 1], [x2, y2, 1], [x1, y2, 1]])
+
+        transformed = (M @ corners.T).T[:, :2]
+
+        nx1, ny1 = transformed[:, 0].min(), transformed[:, 1].min()
+        nx2, ny2 = transformed[:, 0].max(), transformed[:, 1].max()
+
+        nx1 = np.clip(nx1, 0, w)
+        ny1 = np.clip(ny1, 0, h)
+        nx2 = np.clip(nx2, 0, w)
+        ny2 = np.clip(ny2, 0, h)
+
+        new_cx = ((nx1 + nx2) / 2) / w
+        new_cy = ((ny1 + ny2) / 2) / h
+        new_bw = (nx2 - nx1) / w
+        new_bh = (ny2 - ny1) / h
+
+        new_lines.append(f"{cls} {new_cx:.6f} {new_cy:.6f} {new_bw:.6f} {new_bh:.6f}")
+
+    return warped, "\n".join(new_lines) + "\n"
+
+
+def adjust_brightness_contrast(img):
+    """
+    亮度对比度调整 (像素级，标签不变)
+    参考 YOLO augment_hsv 的 vgain=0.4 (乘性 [0.6, 1.4])，幅度适当收窄。
+    """
+    alpha = random.uniform(0.85, 1.15)   # 对比度 ±15% (YOLO 无对比度，保守设置)
+    beta = random.randint(-25, 25)       # 亮度偏移，约等价 YOLO vgain 对中灰像素的效果
+    return cv2.convertScaleAbs(img, alpha=alpha, beta=beta)
+
+
+def add_gaussian_noise(img):
+    """人眼刚刚有感知的高斯噪声 (sigma 1~3)"""
+    sigma = random.uniform(1, 3)
+    noise = np.random.randn(*img.shape) * sigma
+    return np.clip(img.astype(np.float32) + noise, 0, 255).astype(np.uint8)
 
 
 def generate_dataset_yaml(output_dir):
@@ -145,7 +166,7 @@ def main():
     random.seed(42)
     np.random.seed(42)
 
-    # 1. 加载原始数据（图片 + 标注）
+    # 1. 加载原始数据
     print(f"[1/4] 加载原始数据: {args.raw_dir}")
     raw_data = load_data(args.raw_dir)
     n_raw = len(raw_data)
@@ -154,7 +175,7 @@ def main():
     originals_img = [d[0] for d in raw_data]
     originals_lbl = [d[1] for d in raw_data]
 
-    # 2. 增强
+    # 2. 增强 (随机组合: 几何变换 → 亮度对比度 → 高斯噪声)
     need = args.total - n_raw
     augmented_img, augmented_lbl = [], []
     if need <= 0:
@@ -164,12 +185,25 @@ def main():
         originals_lbl = [originals_lbl[i] for i in indices]
     else:
         print(f"[2/4] 增强生成: {need} 张")
+        print(f"      几何(旋80%+缩50%+剪30%) → 亮度对比度50% → 高斯噪声30%")
         for _ in range(need):
             idx = random.randrange(len(originals_img))
-            aug_img, aug_type = augment_image(originals_img[idx])
-            aug_label = transform_label(originals_lbl[idx], aug_type)
-            augmented_img.append(aug_img)
-            augmented_lbl.append(aug_label)
+            img = originals_img[idx].copy()
+            lbl = originals_lbl[idx]
+
+            # 几何变换 (旋转/缩放/剪切, 标签同步)
+            img, lbl = apply_geometric(img, lbl)
+
+            # 亮度对比度 (像素级, 标签不变)
+            if random.random() < 0.5:
+                img = adjust_brightness_contrast(img)
+
+            # 高斯噪声 (像素级, 标签不变)
+            if random.random() < 0.3:
+                img = add_gaussian_noise(img)
+
+            augmented_img.append(img)
+            augmented_lbl.append(lbl)
         print(f"  完成, 实际生成 {len(augmented_img)} 张")
 
     # 3. 合并、打乱、划分
@@ -186,8 +220,8 @@ def main():
 
     train_img = [c[0] for c in combined[:n_train]]
     train_lbl = [c[1] for c in combined[:n_train]]
-    val_img   = [c[0] for c in combined[n_train:]]
-    val_lbl   = [c[1] for c in combined[n_train:]]
+    val_img = [c[0] for c in combined[n_train:]]
+    val_lbl = [c[1] for c in combined[n_train:]]
     print(f"  训练集: {n_train} 张, 验证集: {n_val} 张")
 
     # 4. 保存 YOLOv5 格式

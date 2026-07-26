@@ -17,7 +17,7 @@ import image
 import gc
 
 # ===================== 可配置参数 =====================
-CAM_W         = 320     # 摄像头输出宽度
+CAM_W         = 320     # 摄像头输出宽度 (模型输入 N×3×192×320)
 CAM_H         = 192     # 摄像头输出高度
 PIX_FORMAT    = Sensor.RGB565    # 像素格式 (RGB565 / GRAYSCALE)
 

@@ -14,7 +14,7 @@ from media.display import *
 from media.media import *
 
 # ===================== 可配置参数 =====================
-OUT_WIDTH     = 256     # 输出宽度
+OUT_WIDTH     = 320     # 输出宽度 (模型输入 N×3×192×320)
 OUT_HEIGHT    = 192     # 输出高度
 PIX_FORMAT    = Sensor.RGB565       # 像素格式 (RGB565 / GRAYSCALE)
 DISPLAY_MODE  = Display.VIRT     # IDE 虚拟显示
@@ -53,7 +53,7 @@ KMODEL_PATH = "/data/model/model.kmodel"
 kpu = nn.kpu()
 kpu.load_kmodel(KMODEL_PATH)
 
-MODEL_W, MODEL_H = 256, 192
+MODEL_W, MODEL_H = 320, 192
 INPUT_BUF = bytearray(MODEL_W * MODEL_H * 3)
 CH_SIZE = MODEL_W * MODEL_H
 CONF_THRESH = 0.5

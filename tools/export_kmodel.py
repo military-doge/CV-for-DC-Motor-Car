@@ -1,8 +1,8 @@
 """
 ONNX → K230 kmodel 脚本
 
-用法: python tools/export_kmodel.py [--imgsz-w 256] [--imgsz-h 192]
-       (如不传参, 自动从 output/train_cfg.txt 读取)
+用法: python tools/export_kmodel.py [--imgsz-w 320] [--imgsz-h 192]
+       (如不传参, 自动从 output/finetune_cfg.txt 读取)
 """
 
 import os
@@ -21,15 +21,15 @@ TARGET = "k230"
 def parse_args():
     parser = argparse.ArgumentParser(description="ONNX → K230 kmodel")
     parser.add_argument("--imgsz-w", type=int, default=None,
-                        help="模型输入宽度 (默认从 train_cfg.txt 读取)")
+                        help="模型输入宽度 (默认从 finetune_cfg.txt 读取)")
     parser.add_argument("--imgsz-h", type=int, default=None,
-                        help="模型输入高度 (默认从 train_cfg.txt 读取)")
+                        help="模型输入高度 (默认从 finetune_cfg.txt 读取)")
     return parser.parse_args()
 
 
-def load_train_cfg():
-    cfg = {"imgsz_w": 256, "imgsz_h": 192, "channels": 1}
-    cfg_path = os.path.join(OUTPUT_DIR, "train_cfg.txt")
+def load_finetune_cfg():
+    cfg = {"imgsz_w": 320, "imgsz_h": 192, "channels": 1}
+    cfg_path = os.path.join(OUTPUT_DIR, "finetune_cfg.txt")
     if os.path.exists(cfg_path):
         with open(cfg_path) as f:
             for line in f:
@@ -90,7 +90,7 @@ def generate_data(input_shape, batch):
 
 def main():
     args = parse_args()
-    cfg = load_train_cfg()
+    cfg = load_finetune_cfg()
     w = args.imgsz_w or cfg["imgsz_w"]
     h = args.imgsz_h or cfg["imgsz_h"]
 

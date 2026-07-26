@@ -6,7 +6,7 @@ YOLOv5 的 --img 只接受单 int (正方形 letterbox), 但这不影响:
 模型全卷积, 训练时 letterbox 保持内容宽高比无变形, 导出/推理时直接用 W×H。
 
 用法:
-  python tools/finetune_yolov5n.py --imgsz-w 256 --imgsz-h 192 --channels 1
+  python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
 """
 
 import os
@@ -25,50 +25,17 @@ OUTPUT_DIR = os.path.join(PROJECT_DIR, "output")
 
 def parse_args():
     parser = argparse.ArgumentParser(description="YOLOv5n 微调")
-    parser.add_argument("--imgsz-w", type=int, default=256,
+    parser.add_argument("--imgsz-w", type=int, default=320,
                         help="模型输入宽度 (整个管线统一)")
     parser.add_argument("--imgsz-h", type=int, default=192,
                         help="模型输入高度 (整个管线统一)")
     parser.add_argument("--channels", type=int, default=1, choices=[1, 3],
-                        help="输入源通道数 (1=灰度, 3=RGB; 模型内部 3 通道)")
+                        help="图像源通道数 (1=灰度, 3=RGB; 送入模型均为 3 通道)")
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--weights", type=str,
                         default=os.path.join(YOLOV5_DIR, "yolov5n.pt"))
     return parser.parse_args()
-
-
-def prepare_dataset():
-    """整理为 YOLOv5 格式: train/images/, train/labels/, val/images/, val/labels/"""
-    for split in ["train", "val"]:
-        split_dir = os.path.join(DATASET_DIR, split)
-        img_dir = os.path.join(split_dir, "images")
-        lbl_dir = os.path.join(split_dir, "labels")
-
-        if os.path.exists(img_dir):
-            continue
-
-        os.makedirs(img_dir)
-        os.makedirs(lbl_dir)
-
-        for f in os.listdir(split_dir):
-            fpath = os.path.join(split_dir, f)
-            if not os.path.isfile(fpath):
-                continue
-            if f.lower().endswith((".jpg", ".jpeg", ".png", ".bmp")):
-                shutil.move(fpath, os.path.join(img_dir, f))
-            elif f.lower().endswith(".txt"):
-                shutil.move(fpath, os.path.join(lbl_dir, f))
-
-    yaml_path = os.path.join(DATASET_DIR, "dataset.yaml")
-    with open(yaml_path, "w") as f:
-        f.write(f"train: {os.path.join(DATASET_DIR, 'train', 'images').replace(os.sep, '/')}\n")
-        f.write(f"val: {os.path.join(DATASET_DIR, 'val', 'images').replace(os.sep, '/')}\n")
-        f.write("nc: 9\n")
-        f.write("names: ['0', '1', '2', '3', '4', '5', '6', '7', '8']\n")
-
-    print(f"  数据集配置: {yaml_path}")
-    return yaml_path
 
 
 def train(args, yaml_path):
@@ -96,14 +63,15 @@ def train(args, yaml_path):
         "--project", os.path.join(YOLOV5_DIR, "runs", "train"),
         "--name", "exp_car",
         "--exist-ok",
-        "--rect",  # 矩形训练: 所有图统一 256×192, 不做 letterbox 填充到正方形
+        "--rect",  # 矩形训练: 所有图统一 320×192, 不做 letterbox 填充到正方形
+        "--hyp", os.path.join(YOLOV5_DIR, "data", "hyps", "hyp.no-augmentation.yaml"),
     ]
     if device:
         cmd += ["--device", device]
 
     print(f"\n开始训练:")
     print(f"  训练尺寸: {args.imgsz_w}×{args.imgsz_h} (W×H, 矩形训练 --rect)")
-    print(f"  无 letterbox 填充, 模型看到的输入直接是 {args.imgsz_w}×{args.imgsz_h}")
+    print(f"  无 letterbox 填充, 模型输入为 N×3×{args.imgsz_h}×{args.imgsz_w}")
     print(f"  channels={args.channels} (源 {'灰度' if args.channels == 1 else 'RGB'}, 复制到 3 通道送模型)")
     print(f"  epochs={args.epochs}, batch={args.batch}, device={device}\n")
 
@@ -148,7 +116,7 @@ def collect_output(args):
         print(f"  results.png -> {OUTPUT_DIR}")
 
     # 保存训练配置供导出脚本读取
-    cfg_path = os.path.join(OUTPUT_DIR, "train_cfg.txt")
+    cfg_path = os.path.join(OUTPUT_DIR, "finetune_cfg.txt")
     with open(cfg_path, "w") as f:
         f.write(f"imgsz_w={args.imgsz_w}\n")
         f.write(f"imgsz_h={args.imgsz_h}\n")
@@ -163,8 +131,12 @@ def main():
 
     print("=== YOLOv5 Nano 微调 ===")
 
-    print("[1/2] 整理数据集...")
-    yaml_path = prepare_dataset()
+    print("[1/2] 检查数据集...")
+    yaml_path = os.path.join(DATASET_DIR, "dataset.yaml")
+    if not os.path.exists(yaml_path):
+        print(f"  错误: {yaml_path} 不存在, 请先运行 augment_data.py")
+        sys.exit(1)
+    print(f"  数据集: {yaml_path}")
 
     ultralytics_dir = os.path.join(os.environ.get("APPDATA", ""), "Ultralytics")
     if ultralytics_dir:
@@ -182,9 +154,9 @@ def main():
     collect_output(args)
 
     print(f"\n完成! 输出目录: {OUTPUT_DIR}")
-    print(f"  - last.pt       (模型权重, 矩形训练 {args.imgsz_w}×{args.imgsz_h})")
+    print(f"  - last.pt       (微调权重, 3×{args.imgsz_h}×{args.imgsz_w})")
     print(f"  - results.png")
-    print(f"  - train_cfg.txt (供导出脚本读取)")
+    print(f"  - finetune_cfg.txt (供导出脚本读取)")
 
 
 if __name__ == "__main__":

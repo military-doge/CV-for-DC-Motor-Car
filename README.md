@@ -27,14 +27,14 @@
 
 将 `tools/get_data.py` 部署到 K230，通过按键逐帧采集数字图像。
 
-** 参考配置：**
+**参考配置：**
 
 ```python
-OUT_WIDTH  = 320
-OUT_HEIGHT = 192
-PIX_FORMAT = Sensor.RGB565          # 彩色图
-SAVE_DIR   = "/data/screen_capture" # 保存到 SD 卡
-KEY_GPIO   = 21                     # 按键 GPIO
+CAM_W         = 320             # 摄像头输出宽度
+CAM_H         = 192             # 摄像头输出高度
+PIX_FORMAT    = Sensor.RGB565   # 彩色原图
+SAVE_DIR      = "/data/screen_capture"  # 保存到 SD 卡
+KEY_GPIO      = 21              # 按键 GPIO
 ```
 
 **操作流程：**
@@ -86,19 +86,19 @@ raw_data/
 `augment_data.py` 从 `raw_data/` 读取已标注的原图，随机增强后按比例划分为训练集和验证集，**直接输出 YOLOv5 格式的 `dataset/` 目录**。
 
 ```bash
-python tools/augment_data.py --total 400 --ratio 0.8
+python tools/augment_data.py --total 2000 --ratio 0.8
 ```
 
 **参数说明：**
 
 | 参数 | 默认值 | 说明 |
 |---|---|---|
-| `--total` | 1000 | 增强后的目标总图片数 |
+| `--total` | 2000 | 增强后的目标总图片数 |
 | `--ratio` | 0.8 | 训练集/验证集分割比例 |
 | `--raw_dir` | `./raw_data` | 原图目录（含标注文件） |
 | `--output_dir` | `./dataset` | 数据集输出目录 |
 
-**增强类型（随机选取）：** 水平/垂直翻转、旋转(0~360°)、亮度调整、高斯模糊、锐化、平移、高斯噪声、对比度拉伸
+**增强策略（随机组合）：** 每张图依次经过几何变换（旋转80%+缩放50%+剪切30%）→ 亮度对比度调整50% → 高斯噪声30%，各项有独立概率，几何变换的标签坐标同步修正。
 
 **输出目录：**
 
@@ -125,30 +125,30 @@ dataset/
 
 ---
 
-## 步骤四：训练 YOLOv5 Nano
+## 步骤四：微调 YOLOv5 Nano
 
 ```bash
 # 安装依赖
 pip install -r yolov5-master/requirements.txt
 
 # 开始训练
-python tools/finetune_yolov5n.py --imgsz-w 256 --imgsz-h 192 --channels 1
+python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
 ```
 
 **参数说明：**
 
 | 参数 | 默认值 | 说明 |
 |---|---|---|
-| `--imgsz-w` | 256 | 模型输入宽度 |
-| `--imgsz-h` | 192 | 模型输入高度 |
-| `--channels` | 1 | 灰度(1)或 RGB(3) |
+| `--imgsz-w` | 320 | 模型输入宽度 (模型实际输入 N×3×H×W) |
+| `--imgsz-h` | 192 | 模型输入高度 (模型实际输入 N×3×H×W) |
+| `--channels` | 1 | 图像源通道数 (1=灰度, 送入模型时复制为 3 通道) |
 | `--epochs` | 100 | 训练轮数 |
 | `--batch` | 16 | 批次大小 |
 | `--weights` | `yolov5-master/yolov5n.pt` | 预训练权重 |
 
-训练使用 `--rect` 矩形训练，**模型直接在 256×192 分辨率上训练，无 letterbox 填充**。
+微调使用 `--rect` 矩形训练，**模型直接在 320×192 分辨率上微调，无 letterbox 填充**。
 
-**输出：** `output/last.pt`、`output/results.png`、`output/train_cfg.txt`
+**输出：** `output/last.pt`、`output/results.png`、`output/finetune_cfg.txt`
 
 ---
 
@@ -158,7 +158,7 @@ python tools/finetune_yolov5n.py --imgsz-w 256 --imgsz-h 192 --channels 1
 python tools/export_onnx.py
 ```
 
-自动读取 `output/train_cfg.txt` 中的参数，将 `last.pt` 导出为 ONNX (opset 12)。内部会修复 Reshape 节点的 `allowzero` 属性以兼容 nncase 编译器。
+自动读取 `output/finetune_cfg.txt` 中的参数，将 `last.pt` 导出为 ONNX (opset 12)。
 
 **输出：** `output/model.onnx`
 
@@ -211,8 +211,8 @@ FPS: 32.15
 ```
 CV for DC Motor Car/
 ├── tools/
-│   ├── get_data.py           # K230 图像采集（256×192 灰度）
-│   ├── augment_data.py       # 数据增强（10种变换）
+│   ├── get_data.py           # K230 图像采集（320×192 灰度）
+│   ├── augment_data.py       # 数据增强（旋转+缩放+剪切+亮度对比度+噪声）
 │   ├── finetune_yolov5n.py   # YOLOv5 Nano 微调训练
 │   ├── export_onnx.py        # PyTorch → ONNX 导出
 │   ├── export_kmodel.py      # ONNX → K230 kmodel 编译
@@ -223,14 +223,13 @@ CV for DC Motor Car/
 │   ├── train/labels/         # 训练标签
 │   ├── val/images/           # 验证图像
 │   └── val/labels/           # 验证标签
-├── raw_dataset/
-│   └── raw/                  # K230 拍摄原图 + 标注文件
+├── raw_data/                  # K230 拍摄原图 + 标注文件
 ├── output/                   # 模型产出物
 │   ├── last.pt               # PyTorch 权重
 │   ├── model.onnx            # ONNX 模型
 │   ├── model.kmodel          # K230 推理模型
 │   ├── results.png           # 训练曲线
-│   └── train_cfg.txt         # 训练配置
+│   └── finetune_cfg.txt       # 微调配置
 └── yolov5-master/            # YOLOv5 v7.0 源码
 ```
 
@@ -239,7 +238,7 @@ CV for DC Motor Car/
 ## 注意事项
 
 - K230 上 kmodel 路径固定为 `/data/model/model.kmodel`，部署时需要确保该路径存在
-- 训练使用 `--rect` 矩形训练，256×192 分辨率 **不做 letterbox 填充**，导出和推理时需保持一致
+- 微调使用 `--rect` 矩形训练，320×192 分辨率 **不做 letterbox 填充**，导出和推理时需保持一致
 - 推理脚本每帧执行 `gc.collect()` 防止 MicroPython 堆碎片导致帧率下降
-- 模型实际输入为 3 通道（灰度数据 R=G=B 复制三份），但训练时 channels=1 指数据来源为灰度图
+- 模型实际输入为 3 通道（灰度数据 R=G=B 复制三份），但微调时 channels=1 指数据来源为灰度图
 - X-AnyLabeling 标注后，.jpg 和 .txt 必须同名且在同一目录
