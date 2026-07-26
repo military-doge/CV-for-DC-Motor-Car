@@ -1,0 +1,242 @@
+digraph
+{
+    "\"0\"" [ label = var_2_2, shape = rectangle ]
+    "\"1\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">f32[1,3780,13]</td></tr></table>>, shape = plain ]
+    "\"3\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Reshape()</td><td port="P0">input</td><td port="P1">i64[3]</td></tr><tr><td colspan="4">f32[1,2880,13]</td></tr></table>>, shape = plain ]
+    "\"4\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 4)</td><td port="P0">inputs</td></tr><tr><td colspan="3">f32[1,3,24,40,13]</td></tr></table>>, shape = plain ]
+    "\"6\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_29</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"8\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"9\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"10\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Split()</td><td port="P0">input</td><td port="P1">i64</td><td port="P2">i64[3]</td></tr><tr><td colspan="5">(f32[1,3,24,40,2], f32[1,3,24,40,2], f32[1,3,24,40,9])</td></tr></table>>, shape = plain ]
+    "\"11\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_28</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,24,40,13]</td></tr></table>>, shape = plain ]
+    "\"13\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_27</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,13,960]</td></tr></table>>, shape = plain ]
+    "\"15\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_26</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"17\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"19\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_24</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,32,24,40]</td></tr></table>>, shape = plain ]
+    "\"21\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,128,24,40]</td></tr></table>>, shape = plain ]
+    "\"23\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_23</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"25\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_22</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"27\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"29\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_20</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"31\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,256,12,20]</td></tr></table>>, shape = plain ]
+    "\"33\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_19</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"35\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_18</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"37\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">f32[1,512,6,10]</td></tr></table>>, shape = plain ]
+    "\"39\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_14</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"41\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,256,6,10]</td></tr></table>>, shape = plain ]
+    "\"43\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_12</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"45\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_11</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,256,6,10]</td></tr></table>>, shape = plain ]
+    "\"47\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_10</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"49\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"51\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_8</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"53\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_7</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"55\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_6</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"57\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"59\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_4</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,32,24,40]</td></tr></table>>, shape = plain ]
+    "\"61\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_3</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,24,40]</td></tr></table>>, shape = plain ]
+    "\"63\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,32,48,80]</td></tr></table>>, shape = plain ]
+    "\"65\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_1</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,16,48,80]</td></tr></table>>, shape = plain ]
+    "\"67\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_0</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,32,48,80]</td></tr></table>>, shape = plain ]
+    "\"69\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_2</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,16,48,80]</td></tr></table>>, shape = plain ]
+    "\"64\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"71\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_5</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,32,24,40]</td></tr></table>>, shape = plain ]
+    "\"58\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"73\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_9</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"50\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"75\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_13</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"42\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"77\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_15</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"79\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_16</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"81\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_17</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"38\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td><td port="P2"></td><td port="P3"></td></tr></table>>, shape = plain ]
+    "\"32\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"83\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_21</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"28\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"22\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"85\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_25</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,32,24,40]</td></tr></table>>, shape = plain ]
+    "\"18\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"87\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_31</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"89\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Unary(UnaryOp.Square)</td><td port="P0">input</td></tr><tr><td colspan="3">f32[3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"90\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_30</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"92\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"93\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,24,40,2]</td></tr></table>>, shape = plain ]
+    "\"94\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,24,40,9]</td></tr></table>>, shape = plain ]
+    "\"5\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td><td port="P2"></td></tr></table>>, shape = plain ]
+    "\"95\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Reshape()</td><td port="P0">input</td><td port="P1">i64[3]</td></tr><tr><td colspan="4">f32[1,720,13]</td></tr></table>>, shape = plain ]
+    "\"96\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 4)</td><td port="P0">inputs</td></tr><tr><td colspan="3">f32[1,3,12,20,13]</td></tr></table>>, shape = plain ]
+    "\"98\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_38</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"100\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"101\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"102\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Split()</td><td port="P0">input</td><td port="P1">i64</td><td port="P2">i64[3]</td></tr><tr><td colspan="5">(f32[1,3,12,20,2], f32[1,3,12,20,2], f32[1,3,12,20,9])</td></tr></table>>, shape = plain ]
+    "\"103\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_37</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,12,20,13]</td></tr></table>>, shape = plain ]
+    "\"105\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_36</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,3,13,240]</td></tr></table>>, shape = plain ]
+    "\"107\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_35</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"109\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"111\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_33</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"113\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,128,12,20]</td></tr></table>>, shape = plain ]
+    "\"115\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_32</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"114\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"117\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_34</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,64,12,20]</td></tr></table>>, shape = plain ]
+    "\"110\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"119\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_40</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"121\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Unary(UnaryOp.Square)</td><td port="P0">input</td></tr><tr><td colspan="3">f32[3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"122\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_39</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"124\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"125\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,12,20,2]</td></tr></table>>, shape = plain ]
+    "\"126\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,12,20,9]</td></tr></table>>, shape = plain ]
+    "\"97\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td><td port="P2"></td></tr></table>>, shape = plain ]
+    "\"127\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Reshape()</td><td port="P0">input</td><td port="P1">i64[3]</td></tr><tr><td colspan="4">f32[1,180,13]</td></tr></table>>, shape = plain ]
+    "\"128\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 4)</td><td port="P0">inputs</td></tr><tr><td colspan="3">f32[1,3,6,10,13]</td></tr></table>>, shape = plain ]
+    "\"130\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_46</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"132\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"133\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"134\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Split()</td><td port="P0">input</td><td port="P1">i64</td><td port="P2">i64[3]</td></tr><tr><td colspan="5">(f32[1,3,6,10,2], f32[1,3,6,10,2], f32[1,3,6,10,9])</td></tr></table>>, shape = plain ]
+    "\"135\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_45</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,6,10,13]</td></tr></table>>, shape = plain ]
+    "\"137\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_44</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,13,60]</td></tr></table>>, shape = plain ]
+    "\"139\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,256,6,10]</td></tr></table>>, shape = plain ]
+    "\"141\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_42</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"143\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Concat(Axis: 1)</td><td port="P0">inputs</td></tr><tr><td colspan="3">u8[1,256,6,10]</td></tr></table>>, shape = plain ]
+    "\"145\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_41</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"144\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"147\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_43</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">u8[1,128,6,10]</td></tr></table>>, shape = plain ]
+    "\"140\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td></tr></table>>, shape = plain ]
+    "\"149\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_48</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"151\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Unary(UnaryOp.Square)</td><td port="P0">input</td></tr><tr><td colspan="3">f32[3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"152\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>func_47</td><td port="P0">ddrIf</td></tr><tr><td colspan="3">f32[3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"154\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>Quantize(DataTypes.UInt8)</td><td port="P0">input</td><td port="P1">QuatParm</td></tr><tr><td colspan="4">u8[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"155\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,6,10,2]</td></tr></table>>, shape = plain ]
+    "\"156\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Call</td><td>GetItem()</td><td port="P0">input</td><td port="P1">i32</td></tr><tr><td colspan="4">f32[1,3,6,10,9]</td></tr></table>>, shape = plain ]
+    "\"129\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td><td port="P2"></td></tr></table>>, shape = plain ]
+    "\"2\"" [ label = <<table border="0" cellborder="1" cellspacing="0"><tr><td>Tuple</td><td port="P0"></td><td port="P1"></td><td port="P2"></td></tr></table>>, shape = plain ]
+
+    "\"0\"" -> "\"67\"":P0
+    "\"67\"" -> "\"65\"":P0
+    "\"67\"" -> "\"69\"":P0
+    "\"65\"" -> "\"64\"":P0
+    "\"69\"" -> "\"64\"":P1
+    "\"64\"" -> "\"63\"":P0
+    "\"63\"" -> "\"61\"":P0
+    "\"61\"" -> "\"59\"":P0
+    "\"61\"" -> "\"71\"":P0
+    "\"59\"" -> "\"58\"":P0
+    "\"71\"" -> "\"58\"":P1
+    "\"58\"" -> "\"57\"":P0
+    "\"57\"" -> "\"55\"":P0
+    "\"55\"" -> "\"53\"":P0
+    "\"53\"" -> "\"51\"":P0
+    "\"53\"" -> "\"73\"":P0
+    "\"51\"" -> "\"50\"":P0
+    "\"73\"" -> "\"50\"":P1
+    "\"50\"" -> "\"49\"":P0
+    "\"49\"" -> "\"47\"":P0
+    "\"47\"" -> "\"45\"":P0
+    "\"45\"" -> "\"43\"":P0
+    "\"45\"" -> "\"75\"":P0
+    "\"43\"" -> "\"42\"":P0
+    "\"75\"" -> "\"42\"":P1
+    "\"42\"" -> "\"41\"":P0
+    "\"41\"" -> "\"39\"":P0
+    "\"39\"" -> "\"77\"":P0
+    "\"77\"" -> "\"79\"":P0
+    "\"79\"" -> "\"81\"":P0
+    "\"39\"" -> "\"38\"":P0
+    "\"77\"" -> "\"38\"":P1
+    "\"79\"" -> "\"38\"":P2
+    "\"81\"" -> "\"38\"":P3
+    "\"38\"" -> "\"37\"":P0
+    "\"37\"" -> "\"35\"":P0
+    "\"35\"" -> "\"33\"":P0
+    "\"33\"" -> "\"32\"":P0
+    "\"47\"" -> "\"32\"":P1
+    "\"32\"" -> "\"31\"":P0
+    "\"31\"" -> "\"29\"":P0
+    "\"31\"" -> "\"83\"":P0
+    "\"29\"" -> "\"28\"":P0
+    "\"83\"" -> "\"28\"":P1
+    "\"28\"" -> "\"27\"":P0
+    "\"27\"" -> "\"25\"":P0
+    "\"25\"" -> "\"23\"":P0
+    "\"23\"" -> "\"22\"":P0
+    "\"55\"" -> "\"22\"":P1
+    "\"22\"" -> "\"21\"":P0
+    "\"21\"" -> "\"19\"":P0
+    "\"21\"" -> "\"85\"":P0
+    "\"19\"" -> "\"18\"":P0
+    "\"85\"" -> "\"18\"":P1
+    "\"18\"" -> "\"17\"":P0
+    "\"17\"" -> "\"15\"":P0
+    "\"15\"" -> "\"13\"":P0
+    "\"13\"" -> "\"11\"":P0
+    "\"11\"" -> "\"10\"":P0
+    "\"10\"" -> "\"9\"":P0
+    "\"9\"" -> "\"8\"":P0
+    "\"8\"" -> "\"6\"":P0
+    "\"10\"" -> "\"93\"":P0
+    "\"93\"" -> "\"92\"":P0
+    "\"92\"" -> "\"90\"":P0
+    "\"90\"" -> "\"89\"":P0
+    "\"89\"" -> "\"87\"":P0
+    "\"10\"" -> "\"94\"":P0
+    "\"6\"" -> "\"5\"":P0
+    "\"87\"" -> "\"5\"":P1
+    "\"94\"" -> "\"5\"":P2
+    "\"5\"" -> "\"4\"":P0
+    "\"4\"" -> "\"3\"":P0
+    "\"15\"" -> "\"115\"":P0
+    "\"115\"" -> "\"114\"":P0
+    "\"25\"" -> "\"114\"":P1
+    "\"114\"" -> "\"113\"":P0
+    "\"113\"" -> "\"111\"":P0
+    "\"113\"" -> "\"117\"":P0
+    "\"111\"" -> "\"110\"":P0
+    "\"117\"" -> "\"110\"":P1
+    "\"110\"" -> "\"109\"":P0
+    "\"109\"" -> "\"107\"":P0
+    "\"107\"" -> "\"105\"":P0
+    "\"105\"" -> "\"103\"":P0
+    "\"103\"" -> "\"102\"":P0
+    "\"102\"" -> "\"101\"":P0
+    "\"101\"" -> "\"100\"":P0
+    "\"100\"" -> "\"98\"":P0
+    "\"102\"" -> "\"125\"":P0
+    "\"125\"" -> "\"124\"":P0
+    "\"124\"" -> "\"122\"":P0
+    "\"122\"" -> "\"121\"":P0
+    "\"121\"" -> "\"119\"":P0
+    "\"102\"" -> "\"126\"":P0
+    "\"98\"" -> "\"97\"":P0
+    "\"119\"" -> "\"97\"":P1
+    "\"126\"" -> "\"97\"":P2
+    "\"97\"" -> "\"96\"":P0
+    "\"96\"" -> "\"95\"":P0
+    "\"107\"" -> "\"145\"":P0
+    "\"145\"" -> "\"144\"":P0
+    "\"35\"" -> "\"144\"":P1
+    "\"144\"" -> "\"143\"":P0
+    "\"143\"" -> "\"141\"":P0
+    "\"143\"" -> "\"147\"":P0
+    "\"141\"" -> "\"140\"":P0
+    "\"147\"" -> "\"140\"":P1
+    "\"140\"" -> "\"139\"":P0
+    "\"139\"" -> "\"137\"":P0
+    "\"137\"" -> "\"135\"":P0
+    "\"135\"" -> "\"134\"":P0
+    "\"134\"" -> "\"133\"":P0
+    "\"133\"" -> "\"132\"":P0
+    "\"132\"" -> "\"130\"":P0
+    "\"134\"" -> "\"155\"":P0
+    "\"155\"" -> "\"154\"":P0
+    "\"154\"" -> "\"152\"":P0
+    "\"152\"" -> "\"151\"":P0
+    "\"151\"" -> "\"149\"":P0
+    "\"134\"" -> "\"156\"":P0
+    "\"130\"" -> "\"129\"":P0
+    "\"149\"" -> "\"129\"":P1
+    "\"156\"" -> "\"129\"":P2
+    "\"129\"" -> "\"128\"":P0
+    "\"128\"" -> "\"127\"":P0
+    "\"3\"" -> "\"2\"":P0
+    "\"95\"" -> "\"2\"":P1
+    "\"127\"" -> "\"2\"":P2
+    "\"2\"" -> "\"1\"":P0
+}

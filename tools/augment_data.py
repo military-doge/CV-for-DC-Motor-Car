@@ -136,13 +136,13 @@ def add_gaussian_noise(img):
 
 
 def generate_dataset_yaml(output_dir):
-    """生成 dataset.yaml"""
+    """生成 dataset.yaml (相对路径, 从 YOLOv5 根目录寻址)"""
     yaml_path = os.path.join(output_dir, "dataset.yaml")
-    train_img_dir = os.path.join(output_dir, "train", "images").replace(os.sep, "/")
-    val_img_dir = os.path.join(output_dir, "val", "images").replace(os.sep, "/")
+    # YOLOv5 从自身目录 yolov5-master/ 解析路径, 需加 ../ 回到项目根
+    prefix = "../dataset"
     with open(yaml_path, "w") as f:
-        f.write(f"train: {train_img_dir}\n")
-        f.write(f"val: {val_img_dir}\n")
+        f.write(f"train: {prefix}/train/images\n")
+        f.write(f"val: {prefix}/val/images\n")
         f.write("nc: 8\n")
         f.write("names: ['1', '2', '3', '4', '5', '6', '7', '8']\n")
     print(f"  生成 {yaml_path}")

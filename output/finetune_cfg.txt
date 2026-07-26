@@ -1,0 +1,3 @@
+imgsz_w=320
+imgsz_h=192
+channels=1
