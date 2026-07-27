@@ -29,9 +29,9 @@ def parse_args():
                         help="模型输入宽度 (整个管线统一)")
     parser.add_argument("--imgsz-h", type=int, default=192,
                         help="模型输入高度 (整个管线统一)")
-    parser.add_argument("--channels", type=int, default=1, choices=[1, 3],
+    parser.add_argument("--channels", type=int, default=3, choices=[1, 3],
                         help="图像源通道数 (1=灰度, 3=RGB; 送入模型均为 3 通道)")
-    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--weights", type=str,
                         default=os.path.join(YOLOV5_DIR, "yolov5n.pt"))

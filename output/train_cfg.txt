@@ -1,3 +1,0 @@
-imgsz_w=256
-imgsz_h=192
-channels=1

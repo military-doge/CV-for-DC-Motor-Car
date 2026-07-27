@@ -2,6 +2,7 @@
 # 适用于 CanMV K230 + 3.5寸 MIPI LCD (ST7701)
 
 import time
+import uos
 
 from media.sensor import *
 from media.display import *
@@ -100,12 +101,14 @@ def start_vote(sec, source="uart"):
     """开始投票采集，持续 sec 秒"""
     global _voting, _votes, _vote_end_ms
     if _voting:
+        log("[WARN] vote already in progress, ignoring " + source + " request")
         return
     _voting = True
     _votes = []
     _vote_end_ms = time.ticks_ms() + int(sec * 1000)
     if source == "uart":
         uart.write("vote_start " + str(sec) + "\n")
+        time.sleep_ms(10)  # 确保 UART TX 完成
     log("[VOTE] start " + str(sec) + "s (" + source + ")")
 
 
@@ -152,11 +155,20 @@ MediaManager.init()
 sensor.run()
 
 # ========== 5. 加载 AI 模型 ==========
-log("[AI] loading model...")
+log("[AI] checking model file...")
+try:
+    uos.stat(KMODEL_PATH)
+    log("[AI] model file exists")
+except:
+    log("[AI] model file NOT FOUND at " + KMODEL_PATH)
+    raise SystemExit(1)
+
 kpu = nn.kpu()
+log("[AI] loading model...")
 kpu.load_kmodel(KMODEL_PATH)
 hw = CAM_H * CAM_W
 INPUT_BUF = bytearray(hw * 3)
+
 # 干跑（warm-up）
 dummy_np = np.zeros((1, 3, CAM_H, CAM_W), dtype=np.uint8)
 t = nn.from_numpy(dummy_np)
@@ -265,13 +277,13 @@ try:
 
         img = sensor.snapshot()
 
-        # --- 灰度图复制到 3 通道送入模型 ---
-        gray = img.to_grayscale()
-        gray_np = gray.to_numpy_ref()
-        gray_data = gray_np.tobytes()
-        INPUT_BUF[:hw] = gray_data
-        INPUT_BUF[hw:hw * 2] = gray_data
-        INPUT_BUF[hw * 2:hw * 3] = gray_data
+        # --- RGB565 → RGB888 → CHW 送入模型 ---
+        rgb = img.to_rgb888()
+        rgb_np = rgb.to_numpy_ref()  # (H, W, 3), HWC uint8
+        rgb_2d = rgb_np.reshape((hw, 3))
+        INPUT_BUF[:hw] = rgb_2d[:, 0].flatten().tobytes()    # R plane
+        INPUT_BUF[hw:hw * 2] = rgb_2d[:, 1].flatten().tobytes()  # G plane
+        INPUT_BUF[hw * 2:hw * 3] = rgb_2d[:, 2].flatten().tobytes()  # B plane
         arr = np.frombuffer(INPUT_BUF, dtype=np.uint8).reshape((1, 3, CAM_H, CAM_W))
 
         # --- KPU 推理 ---
@@ -281,7 +293,6 @@ try:
 
         # --- 后处理 ---
         dets = parse_digits(out_all, CONF_THRESH, NMS_IOU_THRESH)
-        count = len(dets)
 
         # --- 投票收集 ---
         if _voting:

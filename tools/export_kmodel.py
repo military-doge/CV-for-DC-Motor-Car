@@ -53,8 +53,8 @@ def read_model_file(model_file):
         return f.read()
 
 
-def generate_data(input_shape, batch):
-    """从训练集加载真实图片做 PTQ 校准 (不用全零)"""
+def generate_data(input_shape, batch, channels=3):
+    """从训练集加载真实图片做 PTQ 校准"""
     import cv2
 
     h, w = input_shape[2], input_shape[3]  # H, W
@@ -71,20 +71,29 @@ def generate_data(input_shape, batch):
         print("  警告: 无训练图片, 用随机噪声校准")
         data = []
         for i in range(batch):
-            img_data = np.random.randint(0, 256, (h, w), dtype=np.uint8)
-            img_data = np.stack([img_data] * 3, axis=0)  # (3, H, W)
+            if channels == 1:
+                img_data = np.random.randint(0, 256, (h, w), dtype=np.uint8)
+                img_data = np.stack([img_data] * 3, axis=0)
+            else:
+                img_data = np.random.randint(0, 256, (3, h, w), dtype=np.uint8)
             data.append([img_data[np.newaxis, ...]])
         return np.array(data)
 
-    batch = min(batch, len(img_files))  # 最多用全部可用图片
+    batch = min(batch, len(img_files))
     data = []
     for i in range(batch):
-        img = cv2.imread(img_files[i], cv2.IMREAD_GRAYSCALE)
-        img = cv2.resize(img, (w, h))
-        img_data = np.stack([img] * 3, axis=0)  # (3, H, W), R=G=B=gray
+        if channels == 1:
+            img = cv2.imread(img_files[i], cv2.IMREAD_GRAYSCALE)
+            img = cv2.resize(img, (w, h))
+            img_data = np.stack([img] * 3, axis=0)  # (3, H, W), R=G=B=gray
+        else:
+            img = cv2.imread(img_files[i], cv2.IMREAD_COLOR)
+            img = cv2.resize(img, (w, h))
+            img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # BGR→RGB
+            img_data = np.transpose(img, (2, 0, 1))  # HWC→CHW, (3, H, W)
         data.append([img_data[np.newaxis, ...]])
 
-    print(f"  校准图片: {batch} 张")
+    print(f"  校准图片: {batch} 张 ({'彩色' if channels == 3 else '灰度'})")
     return np.array(data)
 
 
@@ -129,7 +138,8 @@ def main():
     ptq_options.calibrate_method = 'NoClip'
     ptq_options.quant_type = 'uint8'
     ptq_options.w_quant_type = 'uint8'
-    ptq_options.set_tensor_data(generate_data(input_shape, ptq_options.samples_count))
+    ptq_options.set_tensor_data(generate_data(input_shape, ptq_options.samples_count,
+                                                    channels=cfg.get("channels", 1)))
     compiler.use_ptq(ptq_options)
 
     print("正在编译 K230 kmodel ...")
