@@ -33,7 +33,7 @@ KMODEL_PATH = "/data/model/model.kmodel"
 
 # 后处理参数
 CONF_THRESH = 0.68
-NMS_IOU_THRESH = 0.25
+NMS_IOU_THRESH = 0.45
 
 # 检测框颜色
 DET_COLORS = (0, 255, 0)  # 绿色
