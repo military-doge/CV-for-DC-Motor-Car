@@ -146,8 +146,8 @@ def generate_dataset_yaml(output_dir):
     with open(yaml_path, "w") as f:
         f.write(f"train: {prefix}/train/images\n")
         f.write(f"val: {prefix}/val/images\n")
-        f.write("nc: 8\n")
-        f.write("names: ['1', '2', '3', '4', '5', '6', '7', '8']\n")
+        f.write("nc: 1\n")
+        f.write("names: ['steel_ball']\n")
     print(f"  生成 {yaml_path}")
 
 

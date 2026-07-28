@@ -32,19 +32,11 @@ CAM_Y = 0
 KMODEL_PATH = "/data/model/model.kmodel"
 
 # 后处理参数
-CONF_THRESH = 0.75
-NMS_IOU_THRESH = 0.45
+CONF_THRESH = 0.68
+NMS_IOU_THRESH = 0.25
 
-# 最多识别数字个数
-MAX_DIGITS = 4
-
-# 每个数字的框颜色 (按从左到右顺序)
-DET_COLORS = [
-    (255, 0, 0),     # 第1个（最左）— 红
-    (0, 255, 0),     # 第2个 — 绿
-    (0, 128, 255),   # 第3个 — 橙
-    (255, 255, 0),   # 第4个（最右）— 黄
-]
+# 检测框颜色
+DET_COLORS = (0, 255, 0)  # 绿色
 
 # =====================================================
 
@@ -177,7 +169,7 @@ kpu.get_output_tensor(0)
 log("[AI] model ready")
 
 # ========== 6. 后处理函数 ==========
-CLASS_NAMES = ["1", "2", "3", "4", "5", "6", "7", "8"]
+CLASS_NAMES = ["steel_ball"]
 
 
 def _iou(ax, ay, aw, ah, bx, by, bw, bh):
@@ -199,9 +191,9 @@ def _iou(ax, ay, aw, ah, bx, by, bw, bh):
     return inter / (area_a + area_b - inter + 1e-6)
 
 
-def parse_digits(out_np, conf_th, nms_th):
+def parse_detections(out_np, conf_th, nms_th):
     """
-    YOLOv5 输出 → NMS → 按 x 排序 → 取最多 MAX_DIGITS 个
+    YOLOv5 输出 → NMS → 按 x 排序
     返回 [(cls_id, conf, cx, cy, w, h), ...]
     """
     data = out_np
@@ -238,17 +230,9 @@ def parse_digits(out_np, conf_th, nms_th):
                 remaining.append(d)
         raw = remaining
 
-    # 同数字去重: 每个类别只保留置信度最高的一个
-    best_per_class = {}
-    for d in keep:
-        cls_id = d[5]
-        if cls_id not in best_per_class or d[0] > best_per_class[cls_id][0]:
-            best_per_class[cls_id] = d
-    keep = list(best_per_class.values())
-
-    # 按 x 坐标从左到右排序，取最多 MAX_DIGITS 个
+    # 按 x 坐标从左到右排序
     keep.sort(key=lambda d: d[1])
-    return [(d[5], d[0], d[1], d[2], d[3], d[4]) for d in keep[:MAX_DIGITS]]
+    return [(d[5], d[0], d[1], d[2], d[3], d[4]) for d in keep]
 
 
 # ========== 7. 主循环 ==========
@@ -291,7 +275,7 @@ try:
         out_all = kpu.get_output_tensor(0).to_numpy()
 
         # --- 后处理 ---
-        dets = parse_digits(out_all, CONF_THRESH, NMS_IOU_THRESH)
+        dets = parse_detections(out_all, CONF_THRESH, NMS_IOU_THRESH)
 
         # --- 投票收集 ---
         if _voting:
@@ -303,17 +287,15 @@ try:
                 else:
                     _votes.append("none")
 
-        # 画检测框（每个数字不同颜色）
-        for idx, d in enumerate(dets):
+        # 画检测框（绿色）
+        for d in dets:
             cls_id, c, cx, cy, w, h = d
             x1 = int(cx - w / 2)
             y1 = int(cy - h / 2)
             bw = int(w)
             bh = int(h)
-            color = DET_COLORS[idx] if idx < MAX_DIGITS else (255, 255, 255)
-            label = "%s %.2f" % (CLASS_NAMES[cls_id], c)
+            color = DET_COLORS
             img.draw_rectangle(x1, y1, bw, bh, color=color, thickness=2)
-            img.draw_string_advanced(x1, y1 - 18, 18, label, color=color)
 
         # ========== 合成 LCD 显示画面 ==========
         display_buf.draw_rectangle(0, 0, DISP_W, DISP_H, color=(0, 0, 0), fill=True)
@@ -323,9 +305,9 @@ try:
 
         # --- 摄像头下方：状态信息 ---
         info_y = CAM_Y + CAM_H + 10
-        digit_str = " ".join(CLASS_NAMES[d[0]] for d in dets) if dets else "none"
+        count = len(dets)
         display_buf.draw_string_advanced(10, info_y, 28,
-            "digits: " + digit_str, color=(255, 255, 0))
+            str(count) + " found" if count else "none", color=(255, 255, 0))
         if fps_frame_cnt % 30 == 0:
             last_fps = int(clock.fps())
         display_buf.draw_string_advanced(10, info_y + 32, 28,
