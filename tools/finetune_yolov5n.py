@@ -6,7 +6,7 @@ YOLOv5 的 --img 只接受单 int (正方形 letterbox), 但这不影响:
 模型全卷积, 训练时 letterbox 保持内容宽高比无变形, 导出/推理时直接用 W×H。
 
 用法:
-  python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
+  python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 3
 """
 
 import os
