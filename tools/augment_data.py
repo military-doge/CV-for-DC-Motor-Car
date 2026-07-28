@@ -21,7 +21,7 @@ from glob import glob
 
 def parse_args():
     parser = argparse.ArgumentParser(description="数据增强与数据集整理")
-    parser.add_argument("--total", type=int, default=2000, help="增强后的目标总图片数")
+    parser.add_argument("--total", type=int, default=1000, help="增强后的目标总图片数")
     parser.add_argument("--ratio", type=float, default=0.8, help="训练集比例 (默认 0.8)")
     parser.add_argument("--channels", type=int, default=3, choices=[1, 3],
                         help="图像通道数 (1=灰度, 3=彩色)")

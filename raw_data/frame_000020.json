@@ -1,0 +1,156 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          120.61670569867286,
+          63.72053083528494
+        ],
+        [
+          136.38563622170176,
+          63.72053083528494
+        ],
+        [
+          136.38563622170176,
+          79.17720530835285
+        ],
+        [
+          120.61670569867286,
+          79.17720530835285
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          103.9110070257611,
+          71.21467603434817
+        ],
+        [
+          121.39734582357532,
+          71.21467603434817
+        ],
+        [
+          121.39734582357532,
+          88.23263075722093
+        ],
+        [
+          103.9110070257611,
+          88.23263075722093
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          101.72521467603434,
+          102.90866510538643
+        ],
+        [
+          117.96252927400465,
+          102.90866510538643
+        ],
+        [
+          117.96252927400465,
+          119.4582357533177
+        ],
+        [
+          101.72521467603434,
+          119.4582357533177
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          131.8579234972677,
+          109.77829820452769
+        ],
+        [
+          147.15846994535517,
+          109.77829820452769
+        ],
+        [
+          147.15846994535517,
+          125.85948477751757
+        ],
+        [
+          131.8579234972677,
+          125.85948477751757
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          149.96877439500386,
+          88.07650273224044
+        ],
+        [
+          164.48868071818887,
+          88.07650273224044
+        ],
+        [
+          164.48868071818887,
+          104.46994535519121
+        ],
+        [
+          149.96877439500386,
+          104.46994535519121
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000020.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}

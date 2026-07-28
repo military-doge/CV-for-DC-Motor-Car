@@ -1,0 +1,301 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          121.70960187353627,
+          18.755659640905556
+        ],
+        [
+          135.13661202185787,
+          18.755659640905556
+        ],
+        [
+          135.13661202185787,
+          31.714285714285715
+        ],
+        [
+          121.70960187353627,
+          31.714285714285715
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          160.4293520686963,
+          36.08587041373926
+        ],
+        [
+          171.35831381733018,
+          36.08587041373926
+        ],
+        [
+          171.35831381733018,
+          47.951600312256055
+        ],
+        [
+          160.4293520686963,
+          47.951600312256055
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          174.1686182669789,
+          38.27166276346604
+        ],
+        [
+          186.50273224043713,
+          38.27166276346604
+        ],
+        [
+          186.50273224043713,
+          49.825136612021865
+        ],
+        [
+          174.1686182669789,
+          49.825136612021865
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          152.31069476971115,
+          47.79547228727556
+        ],
+        [
+          164.64480874316936,
+          47.79547228727556
+        ],
+        [
+          164.64480874316936,
+          60.597970335675264
+        ],
+        [
+          152.31069476971115,
+          60.597970335675264
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          149.6565183450429,
+          59.97345823575332
+        ],
+        [
+          161.20999219359874,
+          59.97345823575332
+        ],
+        [
+          161.20999219359874,
+          71.99531615925059
+        ],
+        [
+          149.6565183450429,
+          71.99531615925059
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          161.3661202185792,
+          56.694769711163154
+        ],
+        [
+          172.76346604215453,
+          56.694769711163154
+        ],
+        [
+          172.76346604215453,
+          69.34113973458236
+        ],
+        [
+          161.3661202185792,
+          69.34113973458236
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          188.5323965651834,
+          81.51912568306011
+        ],
+        [
+          203.05230288836842,
+          81.51912568306011
+        ],
+        [
+          203.05230288836842,
+          96.19516003122556
+        ],
+        [
+          188.5323965651834,
+          96.19516003122556
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          125.6128024980484,
+          112.90085870413736
+        ],
+        [
+          139.19594067135048,
+          112.90085870413736
+        ],
+        [
+          139.19594067135048,
+          124.45433255269322
+        ],
+        [
+          125.6128024980484,
+          124.45433255269322
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          77.99375487900078,
+          126.01561280249803
+        ],
+        [
+          89.07884465261513,
+          126.01561280249803
+        ],
+        [
+          89.07884465261513,
+          139.44262295081967
+        ],
+        [
+          77.99375487900078,
+          139.44262295081967
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "steel_ball",
+      "score": null,
+      "points": [
+        [
+          104.847775175644,
+          165.82825917252146
+        ],
+        [
+          116.7135050741608,
+          165.82825917252146
+        ],
+        [
+          116.7135050741608,
+          177.85011709601875
+        ],
+        [
+          104.847775175644,
+          177.85011709601875
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000044.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}
