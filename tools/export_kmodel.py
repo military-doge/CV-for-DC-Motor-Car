@@ -134,12 +134,12 @@ def main():
     compiler.import_onnx(model_content, import_options)
 
     ptq_options = nncase.PTQTensorOptions()
-    ptq_options.samples_count = 500  # 最多 500 张，数据不够则用全部
     ptq_options.calibrate_method = 'NoClip'
     ptq_options.quant_type = 'uint8'
     ptq_options.w_quant_type = 'uint8'
-    ptq_options.set_tensor_data(generate_data(input_shape, ptq_options.samples_count,
-                                                    channels=cfg.get("channels", 1)))
+    calib_data = generate_data(input_shape, 500, channels=cfg.get("channels", 1))
+    ptq_options.samples_count = calib_data.shape[0]  # 实际校准图片数（最多 500）
+    ptq_options.set_tensor_data(calib_data)
     compiler.use_ptq(ptq_options)
 
     print("正在编译 K230 kmodel ...")
