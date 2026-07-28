@@ -4,8 +4,9 @@
 
 在本案例中：
 - **检测目标**：数字 1~8（共 8 类）
-- **输入分辨率**：320×192 灰度图
+- **输入分辨率**：320×192（RGB565 采集 → RGB888 送入模型）
 - **每帧输出**：0~4 个数字，按画面从左到右排序
+- **投票机制**：支持多帧投票采集，统计最高频结果，提升识别稳定性
 
 ---
 
@@ -42,6 +43,8 @@ KEY_GPIO      = 21              # 按键 GPIO
 1. 用 CanMV IDE 打开并运行 `tools/get_data.py`
 2. 在 CanMV IDE 工具 -> 保存当前打开的脚本到 CanMV 设备
 3. 在小车上拍摄数据集
+
+> **建议：** 拍摄时注意每类数字（1~8）的样本数量尽量均衡，避免某些数字样本过少影响模型泛化能力。
 
 ---
 
@@ -95,10 +98,11 @@ python tools/augment_data.py --total 2000 --ratio 0.8
 |---|---|---|
 | `--total` | 2000 | 增强后的目标总图片数 |
 | `--ratio` | 0.8 | 训练集/验证集分割比例 |
+| `--channels` | 3 | 图像通道数 (1=灰度, 3=彩色) |
 | `--raw_dir` | `./raw_data` | 原图目录（含标注文件） |
 | `--output_dir` | `./dataset` | 数据集输出目录 |
 
-**增强策略（随机组合）：** 每张图依次经过几何变换（旋转80%+缩放50%+剪切30%）→ 亮度对比度调整50% → 高斯噪声30%，各项有独立概率，几何变换的标签坐标同步修正。
+**增强策略（随机组合）：** 每张图依次经过几何变换（旋转-5°~5° 80%+缩放±10% 50%）→ 亮度对比度调整 50% → 高斯噪声 30%，各项有独立概率，几何变换的标签坐标同步修正。
 
 **输出目录：**
 
@@ -132,7 +136,7 @@ dataset/
 pip install -r yolov5-master/requirements.txt
 
 # 开始训练
-python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
+python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 3
 ```
 
 **参数说明：**
@@ -141,14 +145,15 @@ python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
 |---|---|---|
 | `--imgsz-w` | 320 | 模型输入宽度 (模型实际输入 N×3×H×W) |
 | `--imgsz-h` | 192 | 模型输入高度 (模型实际输入 N×3×H×W) |
-| `--channels` | 1 | 图像源通道数 (1=灰度, 送入模型时复制为 3 通道) |
-| `--epochs` | 100 | 训练轮数 |
+| `--channels` | 3 | 图像源通道数 (1=灰度, 3=RGB; 送入模型均为 3 通道) |
+| `--epochs` | 60 | 训练轮数 |
 | `--batch` | 16 | 批次大小 |
 | `--weights` | `yolov5-master/yolov5n.pt` | 预训练权重 |
 
 微调使用 `--rect` 矩形训练，**模型直接在 320×192 分辨率上微调，无 letterbox 填充**。
+训练使用自定义超参数文件 `hyp.car_detection.yaml`，针对小目标数字检测优化。
 
-**输出：** `output/last.pt`、`output/results.png`、`output/finetune_cfg.txt`
+**输出：** `output/last.pt`、`output/results.png`、`output/finetune_cfg.txt`（含 `imgsz_w`、`imgsz_h`、`channels`）
 
 ---
 
@@ -158,7 +163,7 @@ python tools/finetune_yolov5n.py --imgsz-w 320 --imgsz-h 192 --channels 1
 python tools/export_onnx.py
 ```
 
-自动读取 `output/finetune_cfg.txt` 中的参数，将 `last.pt` 导出为 ONNX (opset 12)。
+自动读取 `output/finetune_cfg.txt` 中的参数（含通道数），将 `last.pt` 导出为 ONNX (opset 12)。
 
 **输出：** `output/model.onnx`
 
@@ -178,8 +183,9 @@ python tools/export_kmodel.py
 
 - 目标平台：`k230`
 - 量化方式：uint8 PTQ，NoClip 校准
-- 校准数据：最多 500 张训练图片，数据不够则用全部
+- 校准数据：最多 500 张训练图片（自动适配灰度/彩色），数据不够则用全部
 - 模型预处理内嵌：`mean=[0,0,0]`, `std=[255,255,255]`（等价于除以255）
+- 通道数自动从 `finetune_cfg.txt` 读取
 
 **输出：** `output/model.kmodel`（约 2MB）
 
@@ -190,16 +196,50 @@ python tools/export_kmodel.py
 1. 将 `output/model.kmodel` 部署到 K230：`/data/model/model.kmodel`
 2. 在 CanMV IDE 中打开 `tools/inference_k230.py` 并运行
 
-**LCD 显示效果：**
+### 功能概述
 
-- 左侧：摄像头实时画面，检测到的数字用彩色框标记
+推理脚本支持 **UART2 串口通信** 和 **物理按键触发** 两种方式获取识别结果，并采用 **投票机制** 提升稳定性。
+
+### LCD 显示效果
+
+- **左侧**：摄像头实时画面，检测到的数字用彩色框标记
   - 第 1 个数字（最左）— **红色**框
   - 第 2 个数字 — **绿色**框
   - 第 3 个数字 — **橙色**框
   - 第 4 个数字（最右）— **黄色**框
   - 每个框上方显示数字类别和置信度
-- 摄像头画面下方：识别结果字符串和实时 FPS
-- 右侧：滚动日志面板
+- **摄像头画面下方**：识别结果字符串、实时 FPS、投票模式提示
+- **右侧**：滚动日志面板
+
+### UART2 串口通信
+
+| 项目 | 说明 |
+|------|------|
+| 接口 | UART2 (TXD=GPIO11, RXD=GPIO12) |
+| 波特率 | 115200 |
+| 触发命令 | `get_number <秒数>` — 启动投票，持续指定秒数 |
+| 返回结果 | 投票结束后返回最高频结果，如 `1 3 7\n`；无结果返回 `none\n` |
+
+**示例交互（上位机发送）：**
+
+```
+> get_number 1
+< vote_start 1
+< 1 3 7         ← 1 秒后返回投票结果
+```
+
+### KEY 按键触发投票
+
+按下 GPIO21 按键触发 **1 秒** 投票采集，结果通过 UART 输出。
+
+### 投票机制
+
+单帧检测可能因运动模糊、光照变化等出现不稳定结果。投票机制解决此问题：
+
+1. 通过 UART 命令 `get_number <秒数>` 或按下 **KEY** 按键触发投票
+2. 系统在指定时间内逐帧检测并收集所有结果
+3. 投票结束后，统计出现频率最高的结果作为最终输出
+4. LCD 显示 "VOTING" 倒计时提示
 
 **控制台输出格式：**
 
@@ -208,12 +248,13 @@ python tools/export_kmodel.py
                   ← 未识别到数字（空行）
 ```
 
-**可调参数（脚本顶部）：**
+### 可调参数（脚本顶部）
 
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
 | `KMODEL_PATH` | `/data/model/model.kmodel` | 模型路径 |
-| `CONF_THRESH` | 0.80 | 检测置信度阈值 |
+| `PIX_FORMAT` | `Sensor.RGB565` | 摄像头像素格式 |
+| `CONF_THRESH` | 0.75 | 检测置信度阈值 |
 | `NMS_IOU_THRESH` | 0.45 | NMS 去重阈值 |
 | `MAX_DIGITS` | 4 | 单帧最多识别数字个数 |
 
@@ -224,12 +265,12 @@ python tools/export_kmodel.py
 ```
 CV for DC Motor Car/
 ├── tools/
-│   ├── get_data.py           # K230 图像采集（320×192 灰度）
-│   ├── augment_data.py       # 数据增强（旋转+缩放+剪切+亮度对比度+噪声）
+│   ├── get_data.py           # K230 图像采集（320×192 RGB565）
+│   ├── augment_data.py       # 数据增强（旋转+缩放+亮度对比度+噪声，支持灰度/彩色）
 │   ├── finetune_yolov5n.py   # YOLOv5 Nano 微调训练
 │   ├── export_onnx.py        # PyTorch → ONNX 导出
 │   ├── export_kmodel.py      # ONNX → K230 kmodel 编译
-│   └── inference_k230.py     # K230 端侧推理 (LCD 显示 + 彩色数字框)
+│   └── inference_k230.py     # K230 端侧推理 (LCD 显示 + UART 串口 + 投票机制)
 ├── dataset/
 │   ├── dataset.yaml          # 训练数据集配置（8类）
 │   ├── train/images/         # 训练图像
@@ -242,8 +283,6 @@ CV for DC Motor Car/
 │   ├── model.onnx            # ONNX 模型
 │   ├── model.kmodel          # K230 推理模型
 │   ├── results.png           # 训练曲线
-│   └── finetune_cfg.txt       # 微调配置
+│   └── finetune_cfg.txt       # 微调配置（含 channels）
 └── yolov5-master/            # YOLOv5 v7.0 源码
 ```
-
----

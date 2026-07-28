@@ -1,0 +1,31 @@
+# YOLOv5 自定义超参 —— 针对低误检+低漏检、框精度不敏感场景
+# 基于 hyp.no-augmentation.yaml，仅调整 loss 权重
+
+lr0: 0.01
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+box: 0.02          # 框精度不敏感，降低权重，梯度留给 obj/cls
+cls: 0.7           # 提高分类约束，减少误分类
+cls_pw: 1.0
+obj: 1.5           # 提高检测置信度，兼顾降漏检和误检
+obj_pw: 1.0
+iou_t: 0.20
+anchor_t: 4.0
+fl_gamma: 0.0
+hsv_h: 0.015       # 色相 ±1.5% (轻微，数字颜色不能偏太多)
+hsv_s: 0.4         # 饱和度 ±40% (模拟不同光照饱和度变化)
+hsv_v: 0.4         # 明度 ±40% (模拟阴影/逆光)
+degrees: 10        # 旋转 ±10° (静态已做 ±5°，叠加到 ±15° 有效范围)
+translate: 0.1     # 平移 ±10% (mosaic 后框可能超出边界，补充偏移)
+scale: 0.5         # 缩放 ±50%
+shear: 2           # 剪切 ±2° (scrach-high 同级，数字靠边时安全)
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.0
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0

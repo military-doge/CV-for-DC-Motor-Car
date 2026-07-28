@@ -107,8 +107,7 @@ def start_vote(sec, source="uart"):
     _votes = []
     _vote_end_ms = time.ticks_ms() + int(sec * 1000)
     if source == "uart":
-        uart.write("vote_start " + str(sec) + "\n")
-        time.sleep_ms(10)  # 确保 UART TX 完成
+        pass
     log("[VOTE] start " + str(sec) + "s (" + source + ")")
 
 

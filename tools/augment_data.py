@@ -59,9 +59,9 @@ def apply_geometric(img, label):
     """
     h, w = img.shape[:2]
 
-    angle = random.uniform(-10, 10) if random.random() < 0.8 else 0.0
-    scale = random.uniform(0.8, 1.2) if random.random() < 0.5 else 1.0
-    shear = random.uniform(-5, 5) if random.random() < 0.3 else 0.0
+    angle = random.uniform(-5, 5) if random.random() < 0.8 else 0.0
+    scale = random.uniform(0.9, 1.1) if random.random() < 0.5 else 1.0
+    shear = 0.0  # 剪切移给 YOLO 动态增强做，避免重复变形过大
 
     if angle == 0.0 and scale == 1.0 and shear == 0.0:
         return img, label
@@ -188,7 +188,7 @@ def main():
         originals_lbl = [originals_lbl[i] for i in indices]
     else:
         print(f"[2/4] 增强生成: {need} 张")
-        print(f"      几何(旋80%+缩50%+剪30%) → 亮度对比度50% → 高斯噪声30%")
+        print(f"      几何(旋80%+缩50%) → 亮度对比度50% → 高斯噪声30%")
         for _ in range(need):
             idx = random.randrange(len(originals_img))
             img = originals_img[idx].copy()
