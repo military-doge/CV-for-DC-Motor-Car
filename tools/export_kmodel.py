@@ -28,7 +28,7 @@ def parse_args():
 
 
 def load_finetune_cfg():
-    cfg = {"imgsz_w": 320, "imgsz_h": 192, "channels": 1}
+    cfg = {"imgsz_w": 320, "imgsz_h": 192, "channels": 3}
     cfg_path = os.path.join(OUTPUT_DIR, "finetune_cfg.txt")
     if os.path.exists(cfg_path):
         with open(cfg_path) as f:
