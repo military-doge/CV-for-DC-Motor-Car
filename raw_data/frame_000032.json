@@ -4,24 +4,24 @@
   "checked": false,
   "shapes": [
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          124,
-          52
+          87.98594847775176,
+          65.90632318501173
         ],
         [
-          138,
-          52
+          101.88134270101483,
+          65.90632318501173
         ],
         [
-          138,
-          66
+          101.88134270101483,
+          75.7423887587822
         ],
         [
-          124,
-          66
+          87.98594847775176,
+          75.7423887587822
         ]
       ],
       "group_id": null,
@@ -33,24 +33,24 @@
       "kie_linking": []
     },
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          140,
-          49
+          87.04918032786885,
+          45.76580796252927
         ],
         [
-          152,
-          49
+          102.66198282591725,
+          45.76580796252927
         ],
         [
-          152,
-          61
+          102.66198282591725,
+          54.97736143637784
         ],
         [
-          140,
-          61
+          87.04918032786885,
+          54.97736143637784
         ]
       ],
       "group_id": null,
@@ -62,24 +62,24 @@
       "kie_linking": []
     },
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          167.6737967914439,
-          52.55080213903745
+          93.60655737704917,
+          28.747853239656507
         ],
         [
-          178.79679144385034,
-          52.55080213903745
+          108.28259172521466,
+          28.747853239656507
         ],
         [
-          178.79679144385034,
-          59.18181818181818
+          108.28259172521466,
+          37.17876658860264
         ],
         [
-          167.6737967914439,
-          59.18181818181818
+          93.60655737704917,
+          37.17876658860264
         ]
       ],
       "group_id": null,
@@ -91,24 +91,24 @@
       "kie_linking": []
     },
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          128,
-          73
+          116.40124902419983,
+          31.714285714285715
         ],
         [
-          140,
-          73
+          135.44886807181888,
+          31.714285714285715
         ],
         [
-          140,
-          85
+          135.44886807181888,
+          39.676814988290396
         ],
         [
-          128,
-          85
+          116.40124902419983,
+          39.676814988290396
         ]
       ],
       "group_id": null,
@@ -120,24 +120,24 @@
       "kie_linking": []
     },
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          112,
-          83
+          113.27868852459017,
+          52.635441061670576
         ],
         [
-          124,
-          83
+          132.63856362217015,
+          52.635441061670576
         ],
         [
-          124,
-          96
+          132.63856362217015,
+          64.65729898516784
         ],
         [
-          112,
-          96
+          113.27868852459017,
+          64.65729898516784
         ]
       ],
       "group_id": null,
@@ -149,227 +149,24 @@
       "kie_linking": []
     },
     {
-      "label": "aaa",
+      "label": "metalplate",
       "score": null,
       "points": [
         [
-          86,
-          106
+          166.20608899297423,
+          52.16705698672912
         ],
         [
-          102,
-          106
+          181.50663544106163,
+          52.16705698672912
         ],
         [
-          102,
-          122
+          181.50663544106163,
+          64.34504293520686
         ],
         [
-          86,
-          122
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          112,
-          114
-        ],
-        [
-          131,
-          114
-        ],
-        [
-          131,
-          132
-        ],
-        [
-          112,
-          132
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          149,
-          82
-        ],
-        [
-          160,
-          82
-        ],
-        [
-          160,
-          94
-        ],
-        [
-          149,
-          94
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          140,
-          93
-        ],
-        [
-          153,
-          93
-        ],
-        [
-          153,
-          106
-        ],
-        [
-          140,
-          106
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          154,
-          127
-        ],
-        [
-          173,
-          127
-        ],
-        [
-          173,
-          146
-        ],
-        [
-          154,
-          146
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          186,
-          98
-        ],
-        [
-          204,
-          98
-        ],
-        [
-          204,
-          116
-        ],
-        [
-          186,
-          116
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          192,
-          77
-        ],
-        [
-          206,
-          77
-        ],
-        [
-          206,
-          91
-        ],
-        [
-          192,
-          91
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rectangle",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": []
-    },
-    {
-      "label": "aaa",
-      "score": null,
-      "points": [
-        [
-          214,
-          71
-        ],
-        [
-          232,
-          71
-        ],
-        [
-          232,
-          88
-        ],
-        [
-          214,
-          88
+          166.20608899297423,
+          64.34504293520686
         ]
       ],
       "group_id": null,

@@ -1,0 +1,127 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          113.12256049960966,
+          75.89851678376269
+        ],
+        [
+          130.92115534738483,
+          75.89851678376269
+        ],
+        [
+          130.92115534738483,
+          97.44418423106944
+        ],
+        [
+          113.12256049960966,
+          97.44418423106944
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          78.61826697892272,
+          143.65807962529274
+        ],
+        [
+          98.60265417642466,
+          143.65807962529274
+        ],
+        [
+          98.60265417642466,
+          164.26697892271665
+        ],
+        [
+          78.61826697892272,
+          164.26697892271665
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          144.66042154566742,
+          113.68149882903981
+        ],
+        [
+          163.70804059328646,
+          113.68149882903981
+        ],
+        [
+          163.70804059328646,
+          132.88524590163937
+        ],
+        [
+          144.66042154566742,
+          132.88524590163937
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          165.73770491803276,
+          72.46370023419206
+        ],
+        [
+          187.90788446526147,
+          72.46370023419206
+        ],
+        [
+          187.90788446526147,
+          92.91647150663545
+        ],
+        [
+          165.73770491803276,
+          92.91647150663545
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000057.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}

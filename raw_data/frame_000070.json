@@ -1,0 +1,127 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          105.78454332552694,
+          97.75644028103045
+        ],
+        [
+          126.70569867291177,
+          97.75644028103045
+        ],
+        [
+          126.70569867291177,
+          113.52537080405929
+        ],
+        [
+          105.78454332552694,
+          113.52537080405929
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          117.80640124902418,
+          44.82903981264637
+        ],
+        [
+          135.44886807181888,
+          44.82903981264637
+        ],
+        [
+          135.44886807181888,
+          57.00702576112413
+        ],
+        [
+          117.80640124902418,
+          57.00702576112413
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          156.21389539422321,
+          55.60187353629977
+        ],
+        [
+          176.1982825917252,
+          55.60187353629977
+        ],
+        [
+          176.1982825917252,
+          71.68306010928961
+        ],
+        [
+          156.21389539422321,
+          71.68306010928961
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "metalplate",
+      "score": null,
+      "points": [
+        [
+          162.92740046838406,
+          31.870413739266212
+        ],
+        [
+          180.72599531615924,
+          31.870413739266212
+        ],
+        [
+          180.72599531615924,
+          43.89227166276346
+        ],
+        [
+          162.92740046838406,
+          43.89227166276346
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_000070.jpg",
+  "imageData": null,
+  "imageHeight": 192,
+  "imageWidth": 320
+}
