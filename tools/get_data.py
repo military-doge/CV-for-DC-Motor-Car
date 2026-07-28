@@ -69,6 +69,21 @@ if SAVE_DIR:
         os.mkdir(SAVE_DIR)
     except OSError:
         pass  # 目录已存在
+    # 扫描已有文件，断点续拍
+    try:
+        existing = [f for f in os.listdir(SAVE_DIR) if f.startswith("frame_") and f.endswith(".jpg")]
+        if existing:
+            nums = []
+            for f in existing:
+                try:
+                    nums.append(int(f[6:12]))
+                except:
+                    pass
+            if nums:
+                save_count = max(nums) + 1
+                print(f"[INFO] 检测到已有 {len(existing)} 张图片，从 frame_{save_count:06d} 继续")
+    except:
+        pass
     print(f"[INFO] 帧将保存到: {SAVE_DIR}")
 
 print(f"[INFO] 摄像头 {CAM_W}×{CAM_H} 已启动")
