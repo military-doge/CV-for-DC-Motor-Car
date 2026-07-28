@@ -287,7 +287,7 @@ try:
                 else:
                     _votes.append("none")
 
-        # 画检测框（绿色）
+        # 画检测框（绿色） + 置信度
         for d in dets:
             cls_id, c, cx, cy, w, h = d
             x1 = int(cx - w / 2)
@@ -296,6 +296,8 @@ try:
             bh = int(h)
             color = DET_COLORS
             img.draw_rectangle(x1, y1, bw, bh, color=color, thickness=2)
+            if c >= 0.0:
+                img.draw_string_advanced(x1, y1 - 18, 18, "%.2f" % c, color=color)
 
         # ========== 合成 LCD 显示画面 ==========
         display_buf.draw_rectangle(0, 0, DISP_W, DISP_H, color=(0, 0, 0), fill=True)
